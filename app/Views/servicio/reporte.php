@@ -13,7 +13,7 @@
   </div>
   <fieldset><legend>Cantidad atendida por servicio</legend>
     <?php foreach ($s['items'] as $i => $it): ?>
-    <div class="row r3" style="grid-template-columns:2fr 1fr 1fr 2fr">
+    <div class="row r3 r-disp">
       <div class="field"><label>Servicio</label><div style="padding:.55rem 0;font-weight:600"><?= e($it['servicio']) ?></div></div>
       <div class="field"><label for="cant_<?= $i ?>">Cantidad</label><input type="text" inputmode="decimal" id="cant_<?= $i ?>" name="cant[<?= $i ?>]" value="<?= e($oc[$i] ?? '') ?>"><?= err("cant_$i") ?></div>
       <div class="field"><label for="uni_<?= $i ?>">Unidad</label><select id="uni_<?= $i ?>" name="uni[<?= $i ?>]"><?php foreach (['m3' => 'm³', 'L' => 'L', 'kg' => 'kg', 'und' => 'und'] as $k => $t): ?><option value="<?= $k ?>"<?= selected($ou[$i] ?? $it['unidad_sugerida'], $k) ?>><?= $t ?></option><?php endforeach; ?></select><?= err("uni_$i") ?></div>

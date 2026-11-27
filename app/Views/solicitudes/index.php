@@ -4,7 +4,7 @@
   <?php if ($rol !== 'tecnico'): ?><div class="acc"><a class="btn" href="/solicitudes/nueva">+ Nueva solicitud</a></div><?php endif; ?>
 </div>
 <div class="card">
-  <form method="get" action="/solicitudes" class="filtros"<?= $rol === 'administrador' ? '' : ' style="grid-template-columns:2fr 1fr 1fr 1fr auto"' ?>>
+  <form method="get" action="/solicitudes" class="filtros<?= $rol === 'administrador' ? '' : ' f5' ?>">
     <div class="field"><label for="q">Buscar</label><input type="text" id="q" name="q" value="<?= e($f['q']) ?>" placeholder="Número, cliente o dirección"></div>
     <div class="field"><label for="estado">Estado</label><select id="estado" name="estado"><option value="">Todos</option><?php foreach ($estados as $es): ?><option value="<?= (int) $es['id_estado'] ?>"<?= selected($f['estado'], $es['id_estado']) ?>><?= e($es['nombre']) ?></option><?php endforeach; ?></select></div>
     <?php if ($rol === 'administrador'): ?>

@@ -664,6 +664,33 @@
    "necesidad": "N11",
    "moscow": "Could",
    "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-057",
+   "nombre": "Administración de usuarios y roles",
+   "descripcion": "El sistema debe permitir a la administración consultar los usuarios, modificar su rol e inactivar su acceso de forma independiente del empleado o cliente.",
+   "usuario": "Administrador",
+   "necesidad": "N6",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-058",
+   "nombre": "Edición de sedes y sistemas",
+   "descripcion": "El sistema debe permitir modificar la dirección de una sede y los sistemas registrados en ella.",
+   "usuario": "Administrador, cliente",
+   "necesidad": "N3",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-059",
+   "nombre": "Modificación de solicitudes",
+   "descripcion": "El sistema debe permitir corregir los datos de una solicitud registrada antes de su asignación.",
+   "usuario": "Administrador",
+   "necesidad": "N3",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
   }
  ],
  "rnf": [

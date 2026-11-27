@@ -1,5 +1,5 @@
 {
-    "fecha": "2026-11-27T12:14:39-05:00",
+    "fecha": "2026-11-27T13:12:25-05:00",
     "php": "8.3.6",
     "sqlite": "3.45.1",
     "entorno": "Servidor embebido de PHP, SQLite, datos sintéticos",
@@ -32,7 +32,7 @@
             "requisitos": [
                 "RF-036"
             ],
-            "descripcion": "Máquina de estados: las 5 transiciones válidas, con su rol",
+            "descripcion": "Máquina de estados: las 7 combinaciones válidas (6 transiciones, cada una con su rol)",
             "estado": "Conforme",
             "detalle": "",
             "ms": 0.1
@@ -70,7 +70,7 @@
             "descripcion": "Política de acceso a la solicitud por rol y propiedad",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 0
+            "ms": 0.1
         },
         {
             "id": "PU-05",
@@ -81,7 +81,7 @@
             "descripcion": "Política de contraseñas: rechaza cortas y sin mayúscula, minúscula o número; acepta la válida",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 0.2
+            "ms": 0.3
         },
         {
             "id": "PU-06",
@@ -93,7 +93,7 @@
             "descripcion": "Validador: campos obligatorios, correo, teléfono colombiano, documento",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 0.5
+            "ms": 0.6
         },
         {
             "id": "PU-07",
@@ -104,7 +104,7 @@
             "descripcion": "Validador: fecha válida, fecha pasada rechazada, hoy y futuro aceptados",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 1.5
+            "ms": 0.1
         },
         {
             "id": "PU-08",
@@ -127,7 +127,7 @@
             "descripcion": "Las contraseñas se guardan con bcrypt, con sal distinta por usuario y verificables",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 197.3
+            "ms": 232.6
         },
         {
             "id": "PU-10",
@@ -160,7 +160,7 @@
             "descripcion": "El generador de PDF produce un archivo válido (cabecera, xref, %%EOF) con texto en tildes y ñ",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 11.5
+            "ms": 12.8
         },
         {
             "id": "PF-01",
@@ -174,7 +174,7 @@
             "descripcion": "Registro de cliente: contraseña débil, duplicados y sin autorización se rechazan; el dato válido crea la cuenta",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 65
+            "ms": 81.5
         },
         {
             "id": "PF-02",
@@ -186,7 +186,7 @@
             "descripcion": "Inicio y cierre de sesión; el mensaje de error no distingue entre usuario inexistente y clave errónea",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 186.9
+            "ms": 190.5
         },
         {
             "id": "PF-03",
@@ -197,7 +197,7 @@
             "descripcion": "Bloqueo de la cuenta tras 5 intentos fallidos: la clave correcta tampoco entra mientras dura el bloqueo",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 335.2
+            "ms": 397.3
         },
         {
             "id": "PF-04",
@@ -209,7 +209,7 @@
             "descripcion": "Recuperación de contraseña: enlace de un solo uso, vigencia de 1 h y respuesta idéntica exista o no la cuenta",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 191.3
+            "ms": 220.1
         },
         {
             "id": "PF-05",
@@ -224,7 +224,7 @@
             "descripcion": "Administración: alta, validación, edición, inactivación y búsqueda de clientes",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 50.4
+            "ms": 40.9
         },
         {
             "id": "PF-06",
@@ -237,7 +237,7 @@
             "descripcion": "Sedes y sistemas: la administración y el cliente los registran; el cliente solo ve los suyos",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 19.8
+            "ms": 18.7
         },
         {
             "id": "PF-07",
@@ -250,7 +250,7 @@
             "descripcion": "Empleados: alta con acceso, el técnico nuevo ingresa; al inactivarlo pierde el acceso",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 157.7
+            "ms": 144.3
         },
         {
             "id": "PF-08",
@@ -276,7 +276,7 @@
             "descripcion": "Solicitudes incompletas: 12 variantes con un dato obligatorio faltante o inválido se rechazan, ninguna se guarda y el formulario conserva lo escrito",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 51.2
+            "ms": 51.3
         },
         {
             "id": "PF-10",
@@ -287,7 +287,7 @@
             "descripcion": "La fecha preferida anterior a hoy se rechaza; hoy y fechas futuras se aceptan",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 23.4
+            "ms": 20.3
         },
         {
             "id": "PF-11",
@@ -298,7 +298,7 @@
             "descripcion": "No se puede pedir un servicio si la sede no tiene registrado el sistema correspondiente (trampa de grasa en una sede que solo tiene tanques)",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 9.2
+            "ms": 7.4
         },
         {
             "id": "PF-12",
@@ -311,7 +311,7 @@
             "descripcion": "Asignación y reasignación de técnico con fecha; cada cambio queda en el historial",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 27.8
+            "ms": 25
         },
         {
             "id": "PF-13",
@@ -323,7 +323,7 @@
             "descripcion": "Transiciones inválidas por la interfaz: ninguna altera el estado",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 54.7
+            "ms": 44.2
         },
         {
             "id": "PF-14",
@@ -334,7 +334,7 @@
             "descripcion": "Cancelación: motivo obligatorio; el cliente cancela solo lo registrado; la administración, hasta la ejecución",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 44.7
+            "ms": 30.7
         },
         {
             "id": "PF-15",
@@ -346,7 +346,7 @@
             "descripcion": "El técnico ve solo sus servicios y, antes de salir, la dirección, la referencia, el contacto, el sistema y su capacidad",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 20.2
+            "ms": 14.5
         },
         {
             "id": "PF-16",
@@ -361,7 +361,7 @@
             "descripcion": "Reporte del técnico: validaciones (horas, cantidad, disposición con residuos) y cierre atómico",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 59.7
+            "ms": 53.7
         },
         {
             "id": "PF-17",
@@ -374,7 +374,7 @@
             "descripcion": "Constancia en PDF: se genera al finalizar, contiene los datos del servicio y su código, y solo la descargan quienes tienen acceso",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 49.8
+            "ms": 46.9
         },
         {
             "id": "PF-18",
@@ -387,7 +387,7 @@
             "descripcion": "Listados: el cliente ve solo lo suyo; la administración filtra por estado, técnico, fechas y texto; el tablero coincide con la base de datos",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 12.1
+            "ms": 12.2
         },
         {
             "id": "PF-19",
@@ -398,7 +398,7 @@
             "descripcion": "Historial del cliente: lista sus servicios y la fecha del último finalizado",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 2.5
+            "ms": 2.6
         },
         {
             "id": "PF-20",
@@ -410,7 +410,7 @@
             "descripcion": "Historial de estados: la solicitud finalizada muestra las 4 etapas en orden, con quién y cuándo",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 18.1
+            "ms": 18.3
         },
         {
             "id": "PI-01",
@@ -434,7 +434,7 @@
             "descripcion": "Flujo completo: el cliente se registra, crea su sede y solicita; la administración asigna; el técnico ejecuta y reporta; el cliente descarga la constancia",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 171.4
+            "ms": 158.6
         },
         {
             "id": "PI-02",
@@ -446,7 +446,7 @@
             "descripcion": "Atomicidad del cierre: si falla un registro intermedio, no queda reporte parcial y la solicitud sigue en ejecución",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 24
+            "ms": 17.6
         },
         {
             "id": "PI-03",
@@ -458,7 +458,7 @@
             "descripcion": "Auditoría: los accesos, rechazos y cambios quedan registrados con usuario y fecha",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 129.7
+            "ms": 131.9
         },
         {
             "id": "PS-01",
@@ -470,7 +470,7 @@
             "descripcion": "Un visitante anónimo es enviado al login desde las 16 rutas protegidas",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 6.2
+            "ms": 5.1
         },
         {
             "id": "PS-02",
@@ -482,7 +482,7 @@
             "descripcion": "Matriz de permisos: cada rol recibe «acceso denegado» en las rutas que no le corresponden (23 combinaciones denegadas de 42)",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 95.7
+            "ms": 81.1
         },
         {
             "id": "PS-03",
@@ -496,7 +496,7 @@
             "descripcion": "Acceso a datos ajenos (IDOR): ni por la dirección directa se ve la solicitud, la constancia o el reporte de otra persona",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 193.1
+            "ms": 141.7
         },
         {
             "id": "PS-04",
@@ -507,7 +507,7 @@
             "descripcion": "CSRF: toda acción POST sin token o con token falso se rechaza (419) y no cambia nada",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 158.4
+            "ms": 145.7
         },
         {
             "id": "PS-05",
@@ -518,7 +518,7 @@
             "descripcion": "Inyección SQL: 10 cargas maliciosas en login, búsquedas y filtros no producen errores ni exponen ni alteran datos",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 427.7
+            "ms": 422.4
         },
         {
             "id": "PS-06",
@@ -529,7 +529,7 @@
             "descripcion": "XSS almacenado: un nombre con <script> y atributos maliciosos se muestra escapado en listados, detalle, solicitud y PDF",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 33.9
+            "ms": 26.5
         },
         {
             "id": "PS-07",
@@ -540,7 +540,7 @@
             "descripcion": "Sesión: la cookie es HttpOnly y SameSite, el identificador cambia al autenticarse (fijación) y se invalida al cerrar sesión",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 135.3
+            "ms": 126.3
         },
         {
             "id": "PS-08",
@@ -551,7 +551,7 @@
             "descripcion": "La sesión caduca por inactividad: pasada la hora, la cookie deja de servir",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 69.6
+            "ms": 64.2
         },
         {
             "id": "PS-09",
@@ -562,7 +562,7 @@
             "descripcion": "Cabeceras de seguridad presentes en páginas, errores y PDF",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 10.1
+            "ms": 8.1
         },
         {
             "id": "PS-10",
@@ -585,7 +585,7 @@
             "descripcion": "Errores: rutas inexistentes, métodos no permitidos e identificadores absurdos no revelan rutas ni trazas del servidor",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 16.6
+            "ms": 11.6
         },
         {
             "id": "PS-12",
@@ -597,7 +597,7 @@
             "descripcion": "Redirección abierta: el login nunca envía al usuario a un sitio externo",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 192.5
+            "ms": 186.8
         },
         {
             "id": "PS-13",
@@ -609,7 +609,7 @@
             "descripcion": "Datos personales: el registro exige y guarda la autorización del titular; el cliente no puede elevar su rol ni cambiar datos ajenos enviando campos extra",
             "estado": "Conforme",
             "detalle": "",
-            "ms": 64.1
+            "ms": 69
         }
     ],
     "requisitos": {

@@ -1,6 +1,6 @@
 <div class="top"><div><h1>Empleados</h1><p class="muted">Personal de la empresa y acceso al sistema.</p></div><div class="acc"><a class="btn" href="/empleados/nuevo">+ Nuevo empleado</a></div></div>
 <div class="card">
-  <form method="get" action="/empleados" class="filtros" style="grid-template-columns:3fr 1fr auto">
+  <form method="get" action="/empleados" class="filtros f3">
     <div class="field"><label for="q">Buscar</label><input type="text" id="q" name="q" value="<?= e($q) ?>" placeholder="Nombre, documento o correo"></div>
     <div class="field"><label for="tipo">Cargo</label><select id="tipo" name="tipo"><option value="">Todos</option><?php foreach ($tipos as $t): ?><option value="<?= (int) $t['id_tipo_empleado'] ?>"<?= selected($tipo, $t['id_tipo_empleado']) ?>><?= e($t['nombre']) ?></option><?php endforeach; ?></select></div>
     <button class="btn sec" type="submit">Filtrar</button>

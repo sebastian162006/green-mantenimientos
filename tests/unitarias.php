@@ -8,7 +8,7 @@ use App\Domain\{EstadoSolicitud, Politica};
 
 Marco::$tipo = 'unitaria';
 
-Marco::caso('PU-01', ['RF-036'], 'Máquina de estados: las 5 transiciones válidas, con su rol', function () {
+Marco::caso('PU-01', ['RF-036'], 'Máquina de estados: las 7 combinaciones válidas (6 transiciones, cada una con su rol)', function () {
     $validas = [['Registrada', 'Asignada', 'administrador'], ['Registrada', 'Cancelada', 'administrador'], ['Registrada', 'Cancelada', 'cliente'],
         ['Asignada', 'En ejecución', 'tecnico'], ['Asignada', 'Cancelada', 'administrador'], ['En ejecución', 'Finalizada', 'tecnico'], ['En ejecución', 'Cancelada', 'administrador']];
     foreach ($validas as [$d, $h, $r]) { Marco::verdad(EstadoSolicitud::permitida($d, $h, $r), "$d → $h ($r) debería permitirse"); }

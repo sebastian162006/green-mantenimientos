@@ -3,7 +3,7 @@
   <div class="acc"><a class="btn" href="/clientes/nuevo">+ Nuevo cliente</a></div>
 </div>
 <div class="card">
-  <form method="get" action="/clientes" class="filtros" style="grid-template-columns:3fr 1fr auto">
+  <form method="get" action="/clientes" class="filtros f3">
     <div class="field"><label for="q">Buscar</label><input type="text" id="q" name="q" value="<?= e($q) ?>" placeholder="Nombre, documento, teléfono o correo"></div>
     <div class="field"><label for="estado">Estado</label><select id="estado" name="estado"><option value="activos"<?= selected($estadoFiltro, 'activos') ?>>Activos</option><option value="inactivos"<?= selected($estadoFiltro, 'inactivos') ?>>Inactivos</option><option value="todos"<?= selected($estadoFiltro, 'todos') ?>>Todos</option></select></div>
     <button class="btn sec" type="submit">Filtrar</button>
