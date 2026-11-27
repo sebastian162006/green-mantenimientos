@@ -1,0 +1,45 @@
+{
+    "completas_enviadas": 150,
+    "completas_aceptadas": 150,
+    "incompletas_enviadas": 150,
+    "incompletas_aceptadas": 0,
+    "solicitudes_guardadas": 150,
+    "guardadas_con_campos_vacios": 0,
+    "proporcion_incompletas_en_base_pct": 0,
+    "rechazo_de_incompletas_pct": 100,
+    "aceptacion_de_completas_pct": 100,
+    "por_campo": {
+        "id_ubicacion": {
+            "enviadas": 41,
+            "aceptadas": 0
+        },
+        "servicios": {
+            "enviadas": 43,
+            "aceptadas": 0
+        },
+        "fecha_preferida": {
+            "enviadas": 55,
+            "aceptadas": 0
+        },
+        "franja": {
+            "enviadas": 40,
+            "aceptadas": 0
+        },
+        "contacto_nombre": {
+            "enviadas": 58,
+            "aceptadas": 0
+        },
+        "contacto_telefono": {
+            "enviadas": 47,
+            "aceptadas": 0
+        }
+    },
+    "tarea_estado": {
+        "repeticiones": 30,
+        "mediana_ms": 66.4,
+        "p95_ms": 70.1,
+        "peticiones": 3,
+        "nota": "Tiempo de respuesta del sistema para la tarea; no incluye el tiempo de lectura ni de navegación de una persona."
+    },
+    "fecha": "2026-11-27T17:14:04+00:00"
+}
