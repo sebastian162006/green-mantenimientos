@@ -1,0 +1,1151 @@
+{
+    "fecha": "2026-11-27T12:14:39-05:00",
+    "php": "8.3.6",
+    "sqlite": "3.45.1",
+    "entorno": "Servidor embebido de PHP, SQLite, datos sintéticos",
+    "duracion_s": 3.6,
+    "total": 48,
+    "conformes": 48,
+    "no_conformes": 0,
+    "por_tipo": {
+        "unitaria": {
+            "total": 12,
+            "ok": 12
+        },
+        "funcional": {
+            "total": 20,
+            "ok": 20
+        },
+        "integración": {
+            "total": 3,
+            "ok": 3
+        },
+        "seguridad": {
+            "total": 13,
+            "ok": 13
+        }
+    },
+    "casos": [
+        {
+            "id": "PU-01",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-036"
+            ],
+            "descripcion": "Máquina de estados: las 5 transiciones válidas, con su rol",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0.1
+        },
+        {
+            "id": "PU-02",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-036"
+            ],
+            "descripcion": "Máquina de estados: las otras 68 de las 75 combinaciones (5×5×3) se rechazan",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0
+        },
+        {
+            "id": "PU-03",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-036"
+            ],
+            "descripcion": "Los estados finales (Finalizada, Cancelada) no admiten ninguna transición",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0
+        },
+        {
+            "id": "PU-04",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-009",
+                "RF-039",
+                "RF-030"
+            ],
+            "descripcion": "Política de acceso a la solicitud por rol y propiedad",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0
+        },
+        {
+            "id": "PU-05",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-008"
+            ],
+            "descripcion": "Política de contraseñas: rechaza cortas y sin mayúscula, minúscula o número; acepta la válida",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0.2
+        },
+        {
+            "id": "PU-06",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-024",
+                "RF-012"
+            ],
+            "descripcion": "Validador: campos obligatorios, correo, teléfono colombiano, documento",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0.5
+        },
+        {
+            "id": "PU-07",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-025"
+            ],
+            "descripcion": "Validador: fecha válida, fecha pasada rechazada, hoy y futuro aceptados",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 1.5
+        },
+        {
+            "id": "PU-08",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-042",
+                "RF-043"
+            ],
+            "descripcion": "Validador: horas HH:MM, cantidades decimales positivas con coma o punto",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0.1
+        },
+        {
+            "id": "PU-09",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RNF-10"
+            ],
+            "descripcion": "Las contraseñas se guardan con bcrypt, con sal distinta por usuario y verificables",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 197.3
+        },
+        {
+            "id": "PU-10",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RNF-12"
+            ],
+            "descripcion": "La función e() neutraliza etiquetas, comillas y atributos (XSS)",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0
+        },
+        {
+            "id": "PU-11",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-046"
+            ],
+            "descripcion": "Formato numérico y de fechas en español (coma decimal, sin ceros sobrantes)",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0
+        },
+        {
+            "id": "PU-12",
+            "tipo": "unitaria",
+            "requisitos": [
+                "RF-046"
+            ],
+            "descripcion": "El generador de PDF produce un archivo válido (cabecera, xref, %%EOF) con texto en tildes y ñ",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 11.5
+        },
+        {
+            "id": "PF-01",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-001",
+                "RF-002",
+                "RF-008",
+                "RNF-16"
+            ],
+            "descripcion": "Registro de cliente: contraseña débil, duplicados y sin autorización se rechazan; el dato válido crea la cuenta",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 65
+        },
+        {
+            "id": "PF-02",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-003",
+                "RF-005"
+            ],
+            "descripcion": "Inicio y cierre de sesión; el mensaje de error no distingue entre usuario inexistente y clave errónea",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 186.9
+        },
+        {
+            "id": "PF-03",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-004"
+            ],
+            "descripcion": "Bloqueo de la cuenta tras 5 intentos fallidos: la clave correcta tampoco entra mientras dura el bloqueo",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 335.2
+        },
+        {
+            "id": "PF-04",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-006",
+                "RF-007"
+            ],
+            "descripcion": "Recuperación de contraseña: enlace de un solo uso, vigencia de 1 h y respuesta idéntica exista o no la cuenta",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 191.3
+        },
+        {
+            "id": "PF-05",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-011",
+                "RF-012",
+                "RF-013",
+                "RF-014",
+                "RF-015"
+            ],
+            "descripcion": "Administración: alta, validación, edición, inactivación y búsqueda de clientes",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 50.4
+        },
+        {
+            "id": "PF-06",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-017",
+                "RF-018",
+                "RF-019"
+            ],
+            "descripcion": "Sedes y sistemas: la administración y el cliente los registran; el cliente solo ve los suyos",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 19.8
+        },
+        {
+            "id": "PF-07",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-020",
+                "RF-021",
+                "RF-022"
+            ],
+            "descripcion": "Empleados: alta con acceso, el técnico nuevo ingresa; al inactivarlo pierde el acceso",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 157.7
+        },
+        {
+            "id": "PF-08",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-023",
+                "RF-027",
+                "RF-028",
+                "RF-029"
+            ],
+            "descripcion": "La administración registra solicitudes por teléfono y WhatsApp a nombre del cliente; el número es consecutivo y único",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 9.2
+        },
+        {
+            "id": "PF-09",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-024",
+                "RNF-06"
+            ],
+            "descripcion": "Solicitudes incompletas: 12 variantes con un dato obligatorio faltante o inválido se rechazan, ninguna se guarda y el formulario conserva lo escrito",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 51.2
+        },
+        {
+            "id": "PF-10",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-025"
+            ],
+            "descripcion": "La fecha preferida anterior a hoy se rechaza; hoy y fechas futuras se aceptan",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 23.4
+        },
+        {
+            "id": "PF-11",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-026"
+            ],
+            "descripcion": "No se puede pedir un servicio si la sede no tiene registrado el sistema correspondiente (trampa de grasa en una sede que solo tiene tanques)",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 9.2
+        },
+        {
+            "id": "PF-12",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-034",
+                "RF-035",
+                "RF-037"
+            ],
+            "descripcion": "Asignación y reasignación de técnico con fecha; cada cambio queda en el historial",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 27.8
+        },
+        {
+            "id": "PF-13",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-036",
+                "RF-009"
+            ],
+            "descripcion": "Transiciones inválidas por la interfaz: ninguna altera el estado",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 54.7
+        },
+        {
+            "id": "PF-14",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-033"
+            ],
+            "descripcion": "Cancelación: motivo obligatorio; el cliente cancela solo lo registrado; la administración, hasta la ejecución",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 44.7
+        },
+        {
+            "id": "PF-15",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-039",
+                "RF-040"
+            ],
+            "descripcion": "El técnico ve solo sus servicios y, antes de salir, la dirección, la referencia, el contacto, el sistema y su capacidad",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 20.2
+        },
+        {
+            "id": "PF-16",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-041",
+                "RF-042",
+                "RF-043",
+                "RF-044",
+                "RNF-08"
+            ],
+            "descripcion": "Reporte del técnico: validaciones (horas, cantidad, disposición con residuos) y cierre atómico",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 59.7
+        },
+        {
+            "id": "PF-17",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-045",
+                "RF-046",
+                "RF-047"
+            ],
+            "descripcion": "Constancia en PDF: se genera al finalizar, contiene los datos del servicio y su código, y solo la descargan quienes tienen acceso",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 49.8
+        },
+        {
+            "id": "PF-18",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-030",
+                "RF-031",
+                "RF-032"
+            ],
+            "descripcion": "Listados: el cliente ve solo lo suyo; la administración filtra por estado, técnico, fechas y texto; el tablero coincide con la base de datos",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 12.1
+        },
+        {
+            "id": "PF-19",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-016"
+            ],
+            "descripcion": "Historial del cliente: lista sus servicios y la fecha del último finalizado",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 2.5
+        },
+        {
+            "id": "PF-20",
+            "tipo": "funcional",
+            "requisitos": [
+                "RF-037",
+                "RF-038"
+            ],
+            "descripcion": "Historial de estados: la solicitud finalizada muestra las 4 etapas en orden, con quién y cuándo",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 18.1
+        },
+        {
+            "id": "PI-01",
+            "tipo": "integración",
+            "requisitos": [
+                "RF-001",
+                "RF-017",
+                "RF-018",
+                "RF-023",
+                "RF-027",
+                "RF-034",
+                "RF-036",
+                "RF-037",
+                "RF-041",
+                "RF-042",
+                "RF-043",
+                "RF-044",
+                "RF-046",
+                "RF-047"
+            ],
+            "descripcion": "Flujo completo: el cliente se registra, crea su sede y solicita; la administración asigna; el técnico ejecuta y reporta; el cliente descarga la constancia",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 171.4
+        },
+        {
+            "id": "PI-02",
+            "tipo": "integración",
+            "requisitos": [
+                "RF-044",
+                "RNF-08"
+            ],
+            "descripcion": "Atomicidad del cierre: si falla un registro intermedio, no queda reporte parcial y la solicitud sigue en ejecución",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 24
+        },
+        {
+            "id": "PI-03",
+            "tipo": "integración",
+            "requisitos": [
+                "RF-010",
+                "RF-009"
+            ],
+            "descripcion": "Auditoría: los accesos, rechazos y cambios quedan registrados con usuario y fecha",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 129.7
+        },
+        {
+            "id": "PS-01",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RF-009",
+                "RNF-14"
+            ],
+            "descripcion": "Un visitante anónimo es enviado al login desde las 16 rutas protegidas",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 6.2
+        },
+        {
+            "id": "PS-02",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RF-009",
+                "RNF-16"
+            ],
+            "descripcion": "Matriz de permisos: cada rol recibe «acceso denegado» en las rutas que no le corresponden (23 combinaciones denegadas de 42)",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 95.7
+        },
+        {
+            "id": "PS-03",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RF-009",
+                "RF-030",
+                "RF-039",
+                "RNF-16"
+            ],
+            "descripcion": "Acceso a datos ajenos (IDOR): ni por la dirección directa se ve la solicitud, la constancia o el reporte de otra persona",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 193.1
+        },
+        {
+            "id": "PS-04",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-13"
+            ],
+            "descripcion": "CSRF: toda acción POST sin token o con token falso se rechaza (419) y no cambia nada",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 158.4
+        },
+        {
+            "id": "PS-05",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-11"
+            ],
+            "descripcion": "Inyección SQL: 10 cargas maliciosas en login, búsquedas y filtros no producen errores ni exponen ni alteran datos",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 427.7
+        },
+        {
+            "id": "PS-06",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-12"
+            ],
+            "descripcion": "XSS almacenado: un nombre con <script> y atributos maliciosos se muestra escapado en listados, detalle, solicitud y PDF",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 33.9
+        },
+        {
+            "id": "PS-07",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-14"
+            ],
+            "descripcion": "Sesión: la cookie es HttpOnly y SameSite, el identificador cambia al autenticarse (fijación) y se invalida al cerrar sesión",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 135.3
+        },
+        {
+            "id": "PS-08",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-14"
+            ],
+            "descripcion": "La sesión caduca por inactividad: pasada la hora, la cookie deja de servir",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 69.6
+        },
+        {
+            "id": "PS-09",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-15"
+            ],
+            "descripcion": "Cabeceras de seguridad presentes en páginas, errores y PDF",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 10.1
+        },
+        {
+            "id": "PS-10",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-10",
+                "RNF-16"
+            ],
+            "descripcion": "Las contraseñas en la base de datos son hashes bcrypt: ninguna está en texto claro",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 0.1
+        },
+        {
+            "id": "PS-11",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RNF-17"
+            ],
+            "descripcion": "Errores: rutas inexistentes, métodos no permitidos e identificadores absurdos no revelan rutas ni trazas del servidor",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 16.6
+        },
+        {
+            "id": "PS-12",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RF-003",
+                "RNF-14"
+            ],
+            "descripcion": "Redirección abierta: el login nunca envía al usuario a un sitio externo",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 192.5
+        },
+        {
+            "id": "PS-13",
+            "tipo": "seguridad",
+            "requisitos": [
+                "RF-001",
+                "RNF-16"
+            ],
+            "descripcion": "Datos personales: el registro exige y guarda la autorización del titular; el cliente no puede elevar su rol ni cambiar datos ajenos enviando campos extra",
+            "estado": "Conforme",
+            "detalle": "",
+            "ms": 64.1
+        }
+    ],
+    "requisitos": {
+        "RF-001": [
+            {
+                "caso": "PF-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-13",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-002": [
+            {
+                "caso": "PF-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-003": [
+            {
+                "caso": "PF-02",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-12",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-004": [
+            {
+                "caso": "PF-03",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-005": [
+            {
+                "caso": "PF-02",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-006": [
+            {
+                "caso": "PF-04",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-007": [
+            {
+                "caso": "PF-04",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-008": [
+            {
+                "caso": "PU-05",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-009": [
+            {
+                "caso": "PU-04",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-13",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-03",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-02",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-03",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-010": [
+            {
+                "caso": "PI-03",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-011": [
+            {
+                "caso": "PF-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-012": [
+            {
+                "caso": "PU-06",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-013": [
+            {
+                "caso": "PF-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-014": [
+            {
+                "caso": "PF-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-015": [
+            {
+                "caso": "PF-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-016": [
+            {
+                "caso": "PF-19",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-017": [
+            {
+                "caso": "PF-06",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-018": [
+            {
+                "caso": "PF-06",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-019": [
+            {
+                "caso": "PF-06",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-020": [
+            {
+                "caso": "PF-07",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-021": [
+            {
+                "caso": "PF-07",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-022": [
+            {
+                "caso": "PF-07",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-023": [
+            {
+                "caso": "PF-08",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-024": [
+            {
+                "caso": "PU-06",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-09",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-025": [
+            {
+                "caso": "PU-07",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-10",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-026": [
+            {
+                "caso": "PF-11",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-027": [
+            {
+                "caso": "PF-08",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-028": [
+            {
+                "caso": "PF-08",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-029": [
+            {
+                "caso": "PF-08",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-030": [
+            {
+                "caso": "PU-04",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-18",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-03",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-031": [
+            {
+                "caso": "PF-18",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-032": [
+            {
+                "caso": "PF-18",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-033": [
+            {
+                "caso": "PF-14",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-034": [
+            {
+                "caso": "PF-12",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-035": [
+            {
+                "caso": "PF-12",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-036": [
+            {
+                "caso": "PU-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PU-02",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PU-03",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-13",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-037": [
+            {
+                "caso": "PF-12",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-20",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-038": [
+            {
+                "caso": "PF-20",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-039": [
+            {
+                "caso": "PU-04",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-15",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-03",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-040": [
+            {
+                "caso": "PF-15",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-041": [
+            {
+                "caso": "PF-16",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-042": [
+            {
+                "caso": "PU-08",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-16",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-043": [
+            {
+                "caso": "PU-08",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-16",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-044": [
+            {
+                "caso": "PF-16",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-02",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-045": [
+            {
+                "caso": "PF-17",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-046": [
+            {
+                "caso": "PU-11",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PU-12",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PF-17",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RF-047": [
+            {
+                "caso": "PF-17",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-01",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-06": [
+            {
+                "caso": "PF-09",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-08": [
+            {
+                "caso": "PF-16",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PI-02",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-10": [
+            {
+                "caso": "PU-09",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-10",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-11": [
+            {
+                "caso": "PS-05",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-12": [
+            {
+                "caso": "PU-10",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-06",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-13": [
+            {
+                "caso": "PS-04",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-14": [
+            {
+                "caso": "PS-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-07",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-08",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-12",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-15": [
+            {
+                "caso": "PS-09",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-16": [
+            {
+                "caso": "PF-01",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-02",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-03",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-10",
+                "estado": "Conforme"
+            },
+            {
+                "caso": "PS-13",
+                "estado": "Conforme"
+            }
+        ],
+        "RNF-17": [
+            {
+                "caso": "PS-11",
+                "estado": "Conforme"
+            }
+        ]
+    }
+}

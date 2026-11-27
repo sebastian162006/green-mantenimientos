@@ -1,0 +1,776 @@
+{
+ "ru": [
+  {
+   "id": "RU-01",
+   "nombre": "Crear cuenta y acceder",
+   "descripcion": "El cliente puede crear su cuenta y todo usuario puede entrar con su correo y contraseña.",
+   "usuario": "Cliente, administrador, técnico",
+   "necesidades": [
+    "N1",
+    "N6"
+   ]
+  },
+  {
+   "id": "RU-02",
+   "nombre": "Recuperar la contraseña",
+   "descripcion": "El usuario que olvidó su contraseña puede crear una nueva sin ayuda de la empresa.",
+   "usuario": "Todos",
+   "necesidades": [
+    "N1",
+    "N6"
+   ]
+  },
+  {
+   "id": "RU-03",
+   "nombre": "Solicitar un servicio en línea",
+   "descripcion": "El cliente registra su solicitud desde el portal con los datos completos que la empresa necesita para atenderla.",
+   "usuario": "Cliente",
+   "necesidades": [
+    "N1",
+    "N3"
+   ]
+  },
+  {
+   "id": "RU-04",
+   "nombre": "Gestionar sus sedes y sistemas",
+   "descripcion": "El cliente registra y consulta sus direcciones y los sistemas (pozo, trampa, tanque) que se atienden en cada una.",
+   "usuario": "Cliente",
+   "necesidades": [
+    "N3",
+    "N10"
+   ]
+  },
+  {
+   "id": "RU-05",
+   "nombre": "Consultar el estado de sus solicitudes",
+   "descripcion": "El cliente ve en qué estado va cada solicitud y el historial de cambios, sin llamar a la empresa.",
+   "usuario": "Cliente",
+   "necesidades": [
+    "N1",
+    "N2",
+    "N4"
+   ]
+  },
+  {
+   "id": "RU-06",
+   "nombre": "Cancelar una solicitud",
+   "descripcion": "El cliente cancela una solicitud que aún no ha sido asignada.",
+   "usuario": "Cliente",
+   "necesidades": [
+    "N2"
+   ]
+  },
+  {
+   "id": "RU-07",
+   "nombre": "Registrar solicitudes recibidas por otros canales",
+   "descripcion": "La administración registra, con el mismo formato completo, las solicitudes que llegan por teléfono, WhatsApp o en persona.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N3",
+    "N11"
+   ]
+  },
+  {
+   "id": "RU-08",
+   "nombre": "Gestionar clientes",
+   "descripcion": "La administración registra, edita, busca, inactiva y reactiva clientes.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N3",
+    "N4"
+   ]
+  },
+  {
+   "id": "RU-09",
+   "nombre": "Gestionar empleados y accesos",
+   "descripcion": "La administración registra empleados, les crea acceso y los inactiva.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N6"
+   ]
+  },
+  {
+   "id": "RU-10",
+   "nombre": "Asignar el técnico y la fecha",
+   "descripcion": "La administración asigna a cada solicitud un técnico y una fecha de visita, y puede reasignarlos.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N2",
+    "N10",
+    "N11"
+   ]
+  },
+  {
+   "id": "RU-11",
+   "nombre": "Seguir todas las solicitudes",
+   "descripcion": "La administración consulta, filtra y sigue todas las solicitudes y ve el resumen por estado.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N2"
+   ]
+  },
+  {
+   "id": "RU-12",
+   "nombre": "Consultar el historial de un cliente",
+   "descripcion": "La administración ve los servicios anteriores de un cliente y la fecha del último.",
+   "usuario": "Administrador",
+   "necesidades": [
+    "N4"
+   ]
+  },
+  {
+   "id": "RU-13",
+   "nombre": "Ver sus servicios con los datos del sitio",
+   "descripcion": "El técnico ve solo los servicios que se le asignaron, con dirección, contacto y sistema antes de salir.",
+   "usuario": "Técnico",
+   "necesidades": [
+    "N10",
+    "N6"
+   ]
+  },
+  {
+   "id": "RU-14",
+   "nombre": "Ejecutar y reportar el servicio",
+   "descripcion": "El técnico inicia el servicio y registra desde el celular lo ejecutado y la disposición final de los residuos.",
+   "usuario": "Técnico",
+   "necesidades": [
+    "N10",
+    "N11"
+   ]
+  },
+  {
+   "id": "RU-15",
+   "nombre": "Obtener la constancia en PDF",
+   "descripcion": "Se genera la constancia del servicio y de la disposición final, y quien tiene acceso a la solicitud la descarga.",
+   "usuario": "Cliente, administrador, técnico",
+   "necesidades": [
+    "N5",
+    "N11"
+   ]
+  },
+  {
+   "id": "RU-16",
+   "nombre": "Acceso por rol con trazabilidad",
+   "descripcion": "Cada persona ve y hace solo lo que su rol permite, y las acciones relevantes quedan registradas.",
+   "usuario": "Todos",
+   "necesidades": [
+    "N6"
+   ]
+  }
+ ],
+ "rf": [
+  {
+   "id": "RF-001",
+   "nombre": "Registro de cliente con cuenta",
+   "descripcion": "El sistema debe permitir que un cliente cree su cuenta con tipo de cliente, tipo y número de documento, nombres, teléfono, correo, contraseña y autorización de tratamiento de datos.",
+   "usuario": "Cliente",
+   "ru": "RU-01",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-002",
+   "nombre": "Unicidad de correo y documento",
+   "descripcion": "El sistema debe rechazar el registro cuando el correo o el documento ya existen.",
+   "usuario": "Cliente",
+   "ru": "RU-01",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-003",
+   "nombre": "Autenticación",
+   "descripcion": "El sistema debe autenticar a los usuarios con correo y contraseña y rechazar credenciales inválidas con un mensaje que no revele cuál de los dos datos falló.",
+   "usuario": "Todos",
+   "ru": "RU-01",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-004",
+   "nombre": "Bloqueo por intentos fallidos",
+   "descripcion": "El sistema debe bloquear la cuenta durante 15 minutos tras 5 intentos fallidos consecutivos.",
+   "usuario": "Todos",
+   "ru": "RU-01",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-005",
+   "nombre": "Cierre de sesión",
+   "descripcion": "El sistema debe cerrar e invalidar la sesión cuando el usuario lo solicita.",
+   "usuario": "Todos",
+   "ru": "RU-01",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-006",
+   "nombre": "Solicitud de recuperación de contraseña",
+   "descripcion": "El sistema debe enviar un enlace de un solo uso, con vigencia de 1 hora, al correo registrado, y responder igual exista o no la cuenta.",
+   "usuario": "Todos",
+   "ru": "RU-02",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-007",
+   "nombre": "Restablecimiento de contraseña",
+   "descripcion": "El sistema debe permitir fijar una nueva contraseña con un enlace vigente y rechazar los enlaces vencidos o ya usados.",
+   "usuario": "Todos",
+   "ru": "RU-02",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-008",
+   "nombre": "Política de contraseñas",
+   "descripcion": "El sistema debe exigir contraseñas de al menos 8 caracteres con mayúscula, minúscula y número.",
+   "usuario": "Todos",
+   "ru": "RU-01",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-009",
+   "nombre": "Control de acceso por rol",
+   "descripcion": "El sistema debe permitir cada ruta solo a los roles autorizados y responder «acceso denegado» a los demás.",
+   "usuario": "Todos",
+   "ru": "RU-16",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-010",
+   "nombre": "Bitácora de auditoría",
+   "descripcion": "El sistema debe registrar los accesos, los rechazos y las acciones de cambio con usuario, acción, entidad y fecha.",
+   "usuario": "Administrador",
+   "ru": "RU-16",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-011",
+   "nombre": "Alta de cliente por la administración",
+   "descripcion": "El sistema debe permitir a la administración registrar clientes con tipo, documento, nombres, apellidos, teléfono, correo y autorización de datos.",
+   "usuario": "Administrador",
+   "ru": "RU-08",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-012",
+   "nombre": "Validación de datos del cliente",
+   "descripcion": "El sistema debe validar el formato del correo y del teléfono y que el documento no esté repetido.",
+   "usuario": "Administrador",
+   "ru": "RU-08",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-013",
+   "nombre": "Edición de cliente",
+   "descripcion": "El sistema debe permitir modificar los datos de un cliente.",
+   "usuario": "Administrador",
+   "ru": "RU-08",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-014",
+   "nombre": "Inactivación y reactivación de cliente",
+   "descripcion": "El sistema debe permitir inactivar y reactivar un cliente sin eliminar su historial.",
+   "usuario": "Administrador",
+   "ru": "RU-08",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-015",
+   "nombre": "Búsqueda de clientes",
+   "descripcion": "El sistema debe listar los clientes con paginación y buscarlos por nombre, documento, teléfono o correo, con filtro por estado.",
+   "usuario": "Administrador",
+   "ru": "RU-08",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-016",
+   "nombre": "Historial de servicios del cliente",
+   "descripcion": "El sistema debe mostrar los servicios anteriores de un cliente y la fecha del último servicio finalizado.",
+   "usuario": "Administrador",
+   "ru": "RU-12",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-017",
+   "nombre": "Registro de sedes",
+   "descripcion": "El sistema debe permitir registrar las sedes de un cliente con dirección, municipio, referencia, nombre y teléfono de contacto en el sitio.",
+   "usuario": "Administrador, cliente",
+   "ru": "RU-04",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-018",
+   "nombre": "Registro de sistemas de la sede",
+   "descripcion": "El sistema debe permitir registrar los sistemas de cada sede (tipo, cantidad y capacidad en m³).",
+   "usuario": "Administrador, cliente",
+   "ru": "RU-04",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-019",
+   "nombre": "Autogestión de sedes por el cliente",
+   "descripcion": "El sistema debe permitir al cliente registrar y consultar solo sus propias sedes.",
+   "usuario": "Cliente",
+   "ru": "RU-04",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-020",
+   "nombre": "Alta de empleado",
+   "descripcion": "El sistema debe permitir registrar empleados con documento, nombres, teléfono, correo y cargo (administrador, asesor comercial o técnico).",
+   "usuario": "Administrador",
+   "ru": "RU-09",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-021",
+   "nombre": "Edición e inactivación de empleado",
+   "descripcion": "El sistema debe permitir editar, inactivar y reactivar empleados, y deshabilitar el acceso del empleado inactivado.",
+   "usuario": "Administrador",
+   "ru": "RU-09",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-022",
+   "nombre": "Acceso de empleado",
+   "descripcion": "El sistema debe permitir crear la cuenta de acceso de un empleado con una contraseña temporal y el rol que corresponde a su cargo.",
+   "usuario": "Administrador",
+   "ru": "RU-09",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-023",
+   "nombre": "Registro estructurado de la solicitud",
+   "descripcion": "El sistema debe registrar la solicitud con cliente, sede, uno o más servicios, fecha preferida, franja, contacto en el sitio y observaciones.",
+   "usuario": "Cliente, administrador",
+   "ru": "RU-03",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-024",
+   "nombre": "Rechazo de solicitudes incompletas",
+   "descripcion": "El sistema debe rechazar la solicitud que tenga vacío o inválido algún dato obligatorio (sede, servicio, fecha, contacto, teléfono) e indicar el campo, sin guardarla.",
+   "usuario": "Cliente, administrador",
+   "ru": "RU-03",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-025",
+   "nombre": "Validación de la fecha preferida",
+   "descripcion": "El sistema debe rechazar una fecha preferida anterior a la fecha actual.",
+   "usuario": "Cliente, administrador",
+   "ru": "RU-03",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-026",
+   "nombre": "Coherencia entre servicio y sistema",
+   "descripcion": "El sistema debe exigir que la sede tenga registrado el sistema que corresponde a cada servicio solicitado (pozo séptico, trampa de grasa o tanque).",
+   "usuario": "Cliente, administrador",
+   "ru": "RU-03",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-027",
+   "nombre": "Número consecutivo de solicitud",
+   "descripcion": "El sistema debe asignar a cada solicitud un número único y consecutivo con el formato S-AAAA-NNNNN.",
+   "usuario": "Todos",
+   "ru": "RU-03",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-028",
+   "nombre": "Canal de origen",
+   "descripcion": "El sistema debe registrar el canal por el que llegó la solicitud (portal web, teléfono, WhatsApp o presencial).",
+   "usuario": "Administrador",
+   "ru": "RU-07",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-029",
+   "nombre": "Registro de solicitudes por la administración",
+   "descripcion": "El sistema debe permitir a la administración registrar solicitudes en nombre de un cliente activo.",
+   "usuario": "Administrador",
+   "ru": "RU-07",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-030",
+   "nombre": "Consulta de solicitudes del cliente",
+   "descripcion": "El sistema debe mostrar al cliente únicamente sus propias solicitudes con su estado actual.",
+   "usuario": "Cliente",
+   "ru": "RU-05",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-031",
+   "nombre": "Listado y filtros de solicitudes",
+   "descripcion": "El sistema debe listar las solicitudes con paginación y filtrarlas por estado, técnico, rango de fechas y texto libre.",
+   "usuario": "Administrador",
+   "ru": "RU-11",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-032",
+   "nombre": "Tablero por estado",
+   "descripcion": "El sistema debe mostrar, según el rol, el número de solicitudes en cada estado y las más recientes.",
+   "usuario": "Todos",
+   "ru": "RU-11",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-033",
+   "nombre": "Cancelación con motivo",
+   "descripcion": "El sistema debe permitir cancelar una solicitud con un motivo obligatorio: el cliente mientras esté registrada y la administración hasta que esté en ejecución.",
+   "usuario": "Cliente, administrador",
+   "ru": "RU-06",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-034",
+   "nombre": "Asignación de técnico y fecha",
+   "descripcion": "El sistema debe permitir asignar a una solicitud registrada un técnico activo y una fecha programada, y pasarla al estado «Asignada».",
+   "usuario": "Administrador",
+   "ru": "RU-10",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-035",
+   "nombre": "Reasignación",
+   "descripcion": "El sistema debe permitir cambiar el técnico y la fecha mientras la solicitud esté asignada, dejando el cambio en el historial.",
+   "usuario": "Administrador",
+   "ru": "RU-10",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-036",
+   "nombre": "Máquina de estados",
+   "descripcion": "El sistema debe permitir solo las transiciones de estado definidas (Registrada, Asignada, En ejecución, Finalizada, Cancelada) y solo a los roles autorizados para cada una.",
+   "usuario": "Todos",
+   "ru": "RU-10",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-037",
+   "nombre": "Historial de estados",
+   "descripcion": "El sistema debe registrar cada cambio de estado con el estado anterior y el nuevo, el usuario, la fecha y la observación.",
+   "usuario": "Todos",
+   "ru": "RU-05",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-038",
+   "nombre": "Consulta del historial de estados",
+   "descripcion": "El sistema debe mostrar el historial de estados de una solicitud a quien tenga acceso a ella.",
+   "usuario": "Cliente, administrador, técnico",
+   "ru": "RU-05",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-039",
+   "nombre": "Servicios propios del técnico",
+   "descripcion": "El sistema debe mostrar al técnico únicamente las solicitudes que le fueron asignadas.",
+   "usuario": "Técnico",
+   "ru": "RU-13",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-040",
+   "nombre": "Datos del sitio para el técnico",
+   "descripcion": "El sistema debe mostrar al técnico, antes del servicio, el cliente, la dirección con su referencia, el contacto en el sitio, el sistema y su capacidad.",
+   "usuario": "Técnico",
+   "ru": "RU-13",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-041",
+   "nombre": "Inicio del servicio",
+   "descripcion": "El sistema debe permitir al técnico iniciar el servicio de una solicitud asignada, que pasa a «En ejecución».",
+   "usuario": "Técnico",
+   "ru": "RU-14",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-042",
+   "nombre": "Reporte del servicio",
+   "descripcion": "El sistema debe permitir al técnico registrar la fecha y las horas de ejecución, la cantidad atendida por servicio, quién recibe, el vehículo y las observaciones.",
+   "usuario": "Técnico",
+   "ru": "RU-14",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-043",
+   "nombre": "Disposición final obligatoria",
+   "descripcion": "El sistema debe exigir, cuando se extrajeron residuos, el sitio de disposición, el número de control de descarga, la fecha y hora, el tipo y la cantidad de residuo.",
+   "usuario": "Técnico",
+   "ru": "RU-14",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-044",
+   "nombre": "Cierre atómico del servicio",
+   "descripcion": "El sistema debe guardar el reporte y finalizar la solicitud en una sola operación, de modo que no quede un reporte parcial si algo falla.",
+   "usuario": "Técnico",
+   "ru": "RU-14",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-045",
+   "nombre": "Código de verificación",
+   "descripcion": "El sistema debe asignar a cada constancia un código de verificación único.",
+   "usuario": "Todos",
+   "ru": "RU-15",
+   "moscow": "Should",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-046",
+   "nombre": "Constancia en PDF",
+   "descripcion": "El sistema debe generar la constancia del servicio en PDF con los datos del cliente, el servicio, las cantidades, la disposición final, quién recibe y la trazabilidad de la solicitud.",
+   "usuario": "Todos",
+   "ru": "RU-15",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  },
+  {
+   "id": "RF-047",
+   "nombre": "Acceso a la constancia",
+   "descripcion": "El sistema debe permitir descargar la constancia solo a quien tiene acceso a la solicitud y solo cuando está finalizada.",
+   "usuario": "Todos",
+   "ru": "RU-15",
+   "moscow": "Must",
+   "alcance": "Esta entrega"
+  }
+ ],
+ "rf_futuro": [
+  {
+   "id": "RF-048",
+   "nombre": "Recordatorios automáticos de mantenimiento",
+   "descripcion": "El sistema debe enviar recordatorios al cliente según la periodicidad de su servicio.",
+   "usuario": "Cliente",
+   "necesidad": "N7",
+   "moscow": "Won't",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-049",
+   "nombre": "Calificación del servicio",
+   "descripcion": "El sistema debe permitir al cliente calificar el servicio recibido.",
+   "usuario": "Cliente",
+   "necesidad": "N8",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-050",
+   "nombre": "Promociones y ofertas",
+   "descripcion": "El sistema debe publicar promociones y beneficios para los clientes (sujeto a confirmar P7 con la gerencia).",
+   "usuario": "Cliente",
+   "necesidad": "N9",
+   "moscow": "Won't",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-051",
+   "nombre": "Mantenimiento de catálogos",
+   "descripcion": "El sistema debe permitir a la administración crear y modificar los tipos de servicio, tipos de sistema y municipios.",
+   "usuario": "Administrador",
+   "necesidad": "N11",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-052",
+   "nombre": "Informes gerenciales",
+   "descripcion": "El sistema debe generar informes por periodo, cliente, técnico y tipo de servicio.",
+   "usuario": "Administrador",
+   "necesidad": "N5",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-053",
+   "nombre": "Envío real de correos y notificaciones",
+   "descripcion": "El sistema debe enviar por SMTP los correos de recuperación y las notificaciones de cambio de estado.",
+   "usuario": "Todos",
+   "necesidad": "N1",
+   "moscow": "Should",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-054",
+   "nombre": "Firma del cliente en pantalla",
+   "descripcion": "El sistema debe capturar la firma de quien recibe el servicio desde el celular.",
+   "usuario": "Técnico",
+   "necesidad": "N10",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-055",
+   "nombre": "Carga de evidencias fotográficas",
+   "descripcion": "El sistema debe permitir adjuntar fotos del servicio al reporte.",
+   "usuario": "Técnico",
+   "necesidad": "N10",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  },
+  {
+   "id": "RF-056",
+   "nombre": "Programación y agenda de técnicos",
+   "descripcion": "El sistema debe mostrar la agenda del técnico y evitar cruces de visitas.",
+   "usuario": "Administrador",
+   "necesidad": "N11",
+   "moscow": "Could",
+   "alcance": "Trabajo futuro"
+  }
+ ],
+ "rnf": [
+  {
+   "id": "RNF-01",
+   "categoria": "Adecuación funcional",
+   "descripcion": "Todos los requisitos funcionales de prioridad «Must» están implementados y cada uno tiene al menos un caso de prueba ejecutado."
+  },
+  {
+   "id": "RNF-02",
+   "categoria": "Eficiencia de desempeño",
+   "descripcion": "Con 5.000 solicitudes y 1.000 clientes registrados, las pantallas principales responden en menos de 2 s en el percentil 95."
+  },
+  {
+   "id": "RNF-03",
+   "categoria": "Eficiencia de desempeño",
+   "descripcion": "La constancia en PDF se genera en menos de 3 s."
+  },
+  {
+   "id": "RNF-04",
+   "categoria": "Compatibilidad",
+   "descripcion": "La interfaz funciona en las versiones actuales de los navegadores de uso general."
+  },
+  {
+   "id": "RNF-05",
+   "categoria": "Usabilidad",
+   "descripcion": "La interfaz se adapta a pantallas desde 360 px de ancho, de modo que el técnico pueda reportar desde el celular."
+  },
+  {
+   "id": "RNF-06",
+   "categoria": "Usabilidad",
+   "descripcion": "Los errores de validación se muestran junto al campo y conservan lo que la persona ya escribió."
+  },
+  {
+   "id": "RNF-07",
+   "categoria": "Usabilidad",
+   "descripcion": "La escala de usabilidad del sistema (SUS) alcanza al menos 68 puntos con los usuarios de prueba."
+  },
+  {
+   "id": "RNF-08",
+   "categoria": "Fiabilidad",
+   "descripcion": "Las operaciones que modifican varias tablas son transaccionales: se completan por entero o no se aplican."
+  },
+  {
+   "id": "RNF-09",
+   "categoria": "Fiabilidad",
+   "descripcion": "Existe un procedimiento documentado de copia de respaldo y restauración de la base de datos."
+  },
+  {
+   "id": "RNF-10",
+   "categoria": "Seguridad",
+   "descripcion": "Las contraseñas se almacenan únicamente como hash bcrypt, nunca en texto claro."
+  },
+  {
+   "id": "RNF-11",
+   "categoria": "Seguridad",
+   "descripcion": "Toda consulta a la base de datos con datos del usuario usa sentencias preparadas."
+  },
+  {
+   "id": "RNF-12",
+   "categoria": "Seguridad",
+   "descripcion": "Todo dato mostrado en pantalla se escapa para evitar la inyección de scripts (XSS)."
+  },
+  {
+   "id": "RNF-13",
+   "categoria": "Seguridad",
+   "descripcion": "Todo formulario que modifica datos incluye un token CSRF que se verifica en el servidor."
+  },
+  {
+   "id": "RNF-14",
+   "categoria": "Seguridad",
+   "descripcion": "La cookie de sesión es HttpOnly y SameSite, el identificador se regenera al autenticarse y la sesión expira por inactividad."
+  },
+  {
+   "id": "RNF-15",
+   "categoria": "Seguridad",
+   "descripcion": "Las respuestas incluyen cabeceras de seguridad (política de contenido, X-Frame-Options y X-Content-Type-Options)."
+  },
+  {
+   "id": "RNF-16",
+   "categoria": "Seguridad",
+   "descripcion": "El tratamiento de datos personales deja constancia de la autorización del titular y limita el acceso por rol (Ley 1581 de 2012)."
+  },
+  {
+   "id": "RNF-17",
+   "categoria": "Seguridad",
+   "descripcion": "Los mensajes de error no revelan rutas, consultas ni trazas del servidor."
+  },
+  {
+   "id": "RNF-18",
+   "categoria": "Mantenibilidad",
+   "descripcion": "El código se organiza en capas Modelo–Vista–Controlador con un único punto de entrada."
+  },
+  {
+   "id": "RNF-19",
+   "categoria": "Mantenibilidad",
+   "descripcion": "Cada cambio del repositorio cita en su mensaje el identificador del requisito que implementa."
+  },
+  {
+   "id": "RNF-20",
+   "categoria": "Mantenibilidad",
+   "descripcion": "Las pruebas automáticas se ejecutan con un solo comando y producen un informe repetible."
+  },
+  {
+   "id": "RNF-21",
+   "categoria": "Portabilidad",
+   "descripcion": "El sistema se instala en otro servidor con PHP 8.1 o superior y MySQL 8 siguiendo el manual técnico."
+  }
+ ]
+}
