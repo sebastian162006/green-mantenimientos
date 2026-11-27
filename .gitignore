@@ -1,0 +1,7 @@
+.env
+storage/*.sqlite
+storage/*.log
+storage/pruebas/
+tests/resultados/*.tmp
+storage/mail/
+tests/capturas/*.tmp
