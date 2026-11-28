@@ -23,7 +23,7 @@
       </ul>
       <div class="contacto-hero">
         <b><?= e(\App\Core\Config::get('empresa')) ?></b>
-        <span><?= e(\App\Core\Config::get('direccion')) ?> · <?= e(\App\Core\Config::get('ciudad')) ?></span>
+        <span><?= e(trim((\App\Core\Config::get('direccion') ? \App\Core\Config::get('direccion') . ' · ' : '') . \App\Core\Config::get('ciudad'))) ?></span>
         <span>Cel. <a href="<?= e(whatsapp_url(\App\Core\Config::get('celular'), 'Hola, quisiera información sobre sus servicios.')) ?>" target="_blank" rel="noopener"><?= e(\App\Core\Config::get('celular')) ?></a> · PBX <a href="<?= e(tel_url(\App\Core\Config::get('pbx'))) ?>"><?= e(\App\Core\Config::get('pbx')) ?></a></span>
       </div>
     </div>

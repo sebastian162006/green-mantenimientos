@@ -1,20 +1,20 @@
 {
-    "fecha": "2026-11-28T09:00:30-05:00",
+    "fecha": "2026-11-28T09:11:23-05:00",
     "entorno": "Servidor embebido de PHP 8.3.6 (4 procesos en la prueba concurrente), SQLite local, contenedor de pruebas; no equivale a un hosting con MySQL",
     "volumen": {
         "clientes": 1008,
-        "solicitudes": 5016,
-        "historial": 16164,
+        "solicitudes": 5017,
+        "historial": 16168,
         "finalizadas": 3241
     },
     "secuencial": [
         {
             "prueba": "Inicio de sesión (bcrypt)",
             "n": 20,
-            "p50_ms": 73.9,
-            "p95_ms": 78.5,
-            "max_ms": 79.8,
-            "media_ms": 74,
+            "p50_ms": 75.1,
+            "p95_ms": 83.4,
+            "max_ms": 86.3,
+            "media_ms": 75.9,
             "errores": 0,
             "requisitos": [
                 "RNF-02"
@@ -23,10 +23,10 @@
         {
             "prueba": "Tablero de inicio (conteo por estado + recientes)",
             "n": 100,
-            "p50_ms": 7.7,
-            "p95_ms": 9.2,
-            "max_ms": 13,
-            "media_ms": 7.3,
+            "p50_ms": 6.8,
+            "p95_ms": 9.9,
+            "max_ms": 15.5,
+            "media_ms": 7,
             "errores": 0,
             "requisitos": [
                 "RF-032",
@@ -36,10 +36,10 @@
         {
             "prueba": "Listado de solicitudes, página 1",
             "n": 100,
-            "p50_ms": 6.9,
-            "p95_ms": 8.2,
-            "max_ms": 9.9,
-            "media_ms": 6.4,
+            "p50_ms": 6.8,
+            "p95_ms": 8.8,
+            "max_ms": 10,
+            "media_ms": 6.7,
             "errores": 0,
             "requisitos": [
                 "RF-031",
@@ -49,10 +49,10 @@
         {
             "prueba": "Listado de solicitudes, página 50 de 334",
             "n": 100,
-            "p50_ms": 7.5,
-            "p95_ms": 10.8,
-            "max_ms": 17.9,
-            "media_ms": 7.7,
+            "p50_ms": 7.3,
+            "p95_ms": 8.5,
+            "max_ms": 8.8,
+            "media_ms": 7,
             "errores": 0,
             "requisitos": [
                 "RF-031",
@@ -62,10 +62,10 @@
         {
             "prueba": "Búsqueda de solicitudes por número",
             "n": 100,
-            "p50_ms": 12.4,
-            "p95_ms": 17.8,
-            "max_ms": 20,
-            "media_ms": 13.1,
+            "p50_ms": 14,
+            "p95_ms": 16.2,
+            "max_ms": 25.7,
+            "media_ms": 13.6,
             "errores": 0,
             "requisitos": [
                 "RF-031",
@@ -75,10 +75,10 @@
         {
             "prueba": "Búsqueda por texto del cliente («Gómez»)",
             "n": 100,
-            "p50_ms": 9.1,
-            "p95_ms": 11.6,
-            "max_ms": 12.2,
-            "media_ms": 8.9,
+            "p50_ms": 7,
+            "p95_ms": 9.9,
+            "max_ms": 12.3,
+            "media_ms": 7.7,
             "errores": 0,
             "requisitos": [
                 "RF-031",
@@ -88,10 +88,10 @@
         {
             "prueba": "Filtro por estado y rango de fechas",
             "n": 100,
-            "p50_ms": 11.7,
-            "p95_ms": 15.4,
-            "max_ms": 17.7,
-            "media_ms": 11.8,
+            "p50_ms": 10.8,
+            "p95_ms": 13.6,
+            "max_ms": 16.4,
+            "media_ms": 10.8,
             "errores": 0,
             "requisitos": [
                 "RF-031",
@@ -101,10 +101,10 @@
         {
             "prueba": "Detalle de una solicitud",
             "n": 100,
-            "p50_ms": 4,
-            "p95_ms": 5.3,
-            "max_ms": 7,
-            "media_ms": 4,
+            "p50_ms": 3.6,
+            "p95_ms": 4.9,
+            "max_ms": 5.8,
+            "media_ms": 3.7,
             "errores": 0,
             "requisitos": [
                 "RF-038",
@@ -114,9 +114,9 @@
         {
             "prueba": "Listado de clientes, página 1",
             "n": 100,
-            "p50_ms": 1.7,
-            "p95_ms": 2.3,
-            "max_ms": 3.5,
+            "p50_ms": 1.6,
+            "p95_ms": 2.4,
+            "max_ms": 8.9,
             "media_ms": 1.8,
             "errores": 0,
             "requisitos": [
@@ -127,10 +127,10 @@
         {
             "prueba": "Búsqueda de clientes por documento",
             "n": 100,
-            "p50_ms": 2,
-            "p95_ms": 2.7,
-            "max_ms": 3.4,
-            "media_ms": 2.1,
+            "p50_ms": 2.1,
+            "p95_ms": 3.1,
+            "max_ms": 5,
+            "media_ms": 2.3,
             "errores": 0,
             "requisitos": [
                 "RF-015",
@@ -140,10 +140,10 @@
         {
             "prueba": "Ficha del cliente con sedes e historial",
             "n": 100,
-            "p50_ms": 1.8,
-            "p95_ms": 2.5,
-            "max_ms": 3.4,
-            "media_ms": 1.9,
+            "p50_ms": 2,
+            "p95_ms": 3.1,
+            "max_ms": 5.1,
+            "media_ms": 2.1,
             "errores": 0,
             "requisitos": [
                 "RF-016",
@@ -153,10 +153,10 @@
         {
             "prueba": "Generación de la constancia en PDF",
             "n": 50,
-            "p50_ms": 3.9,
-            "p95_ms": 5.6,
-            "max_ms": 8.6,
-            "media_ms": 4.2,
+            "p50_ms": 4.2,
+            "p95_ms": 6.3,
+            "max_ms": 10.5,
+            "media_ms": 4.4,
             "errores": 0,
             "requisitos": [
                 "RF-046",
@@ -166,10 +166,10 @@
         {
             "prueba": "Registro de una solicitud nueva (escritura)",
             "n": 50,
-            "p50_ms": 5.3,
-            "p95_ms": 8.8,
-            "max_ms": 9.5,
-            "media_ms": 5.5,
+            "p50_ms": 3.9,
+            "p95_ms": 5,
+            "max_ms": 5.2,
+            "media_ms": 4,
             "errores": 0,
             "requisitos": [
                 "RF-023",
@@ -180,17 +180,17 @@
     "concurrente": {
         "usuarios": 10,
         "peticiones": 200,
-        "p50_ms": 25.8,
-        "p95_ms": 48.6,
-        "max_ms": 65.2,
+        "p50_ms": 19.4,
+        "p95_ms": 39.2,
+        "max_ms": 48.4,
         "errores": 0,
-        "peticiones_por_s": 222.4
+        "peticiones_por_s": 282
     },
     "objetivos": {
         "RNF-02_p95_max_ms": 2000,
         "RNF-03_pdf_max_ms": 3000
     },
     "cumple_RNF02": true,
-    "peor_p95_pantallas_ms": 17.8,
+    "peor_p95_pantallas_ms": 16.2,
     "cumple_RNF03": true
 }

@@ -17,7 +17,7 @@
           <b><?= e($u['alias']) ?></b> <span class="muted">· <?= e($u['municipio']) ?></span><br>
           <?= e($u['direccion']) ?><?= $u['referencia'] ? ' <span class="muted small">(' . e($u['referencia']) . ')</span>' : '' ?><br>
           <span class="small muted">Contacto: <?= e($u['contacto_nombre']) ?> · <?= e($u['contacto_telefono']) ?></span><br>
-          <?php foreach ($u['sistemas'] as $s): ?><span class="chip"><?= e($s['tipo']) ?> × <?= (int) $s['cantidad'] ?><?= $s['capacidad_m3'] ? ' · ' . e(num_es($s['capacidad_m3'])) . ' m³' : '' ?></span><?php endforeach; ?>
+          <?php foreach ($u['sistemas'] as $s): ?><span class="chip"><?= e($s['tipo']) ?> × <?= (int) $s['cantidad'] ?><?= $s['capacidad_m3'] ? ' · ' . e(capacidad_texto($s['capacidad_m3'], $s['capacidad_unidad'] ?? 'm3')) : '' ?></span><?php endforeach; ?>
         </div>
       <?php endforeach; ?>
       <p style="margin-top:1rem"><a class="btn sec sm" href="/clientes/<?= (int) $cliente['id_cliente'] ?>/ubicaciones/nueva">+ Agregar sede</a></p>

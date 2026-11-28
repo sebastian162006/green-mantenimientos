@@ -409,7 +409,7 @@ Marco::caso('PF-21', ['RNF-05', 'RNF-06'], 'Marca de la empresa: el logo real, e
     $h = $login['cuerpo'];
     foreach (['/assets/img/logo-blanco.png?v=', 'alt="Green Mantenimiento · Soluciones Ambientales"', 'rel="icon" href="/favicon.ico"', 'rel="apple-touch-icon"', 'name="theme-color"'] as $x) { Marco::contiene($h, $x, 'el acceso debe traer'); }
     Marco::contiene($h, '· Green Mantenimientos</title>', 'el título lleva el nombre de la empresa'); Marco::noContiene($h, 'Green Solicitudes', 'ya no aparece el nombre provisional');
-    foreach (['604 444 13 97', '317 363 35 52', 'Cra. 71 # 74-65', 'Medellín - Antioquia', 'https://wa.me/573173633552', 'tel:+576044441397'] as $x) { Marco::contiene($h, $x, 'datos de contacto en el acceso'); }
+    foreach (['604 444 13 97', '317 363 35 52', 'Copacabana - Antioquia', 'https://wa.me/573173633552', 'tel:+576044441397'] as $x) { Marco::contiene($h, $x, 'datos de contacto en el acceso'); }
     Marco::contiene($h, 'data-ver-clave="clave"', 'botón para mostrar la contraseña'); Marco::contiene($h, 'type="password"', 'la contraseña sigue oculta por defecto');
     $est = new Navegador($BASE);
     foreach (['/assets/img/logo-blanco.png' => 'image/png', '/assets/img/logo-verde.png' => 'image/png', '/assets/img/emblema-blanco.png' => 'image/png', '/assets/img/apple-touch-icon.png' => 'image/png', '/assets/img/icon-192.png' => 'image/png', '/favicon.ico' => 'image/'] as $ruta => $tipo) {
@@ -494,6 +494,41 @@ Marco::caso('PF-24', ['RF-023', 'RF-026', 'RNF-05'], 'Catálogo de servicios: la
     Marco::contiene((string) $r['ubicacion'], '/solicitudes/nueva', 'servicio inexistente'); Marco::igual($antes, (int) $val('SELECT COUNT(*) FROM solicitud'), 'no se crea nada');
 });
 
+Marco::caso('PF-25', ['RF-017', 'RF-018', 'RF-019', 'RNF-05'], 'Capacidad de los sistemas en m³ o en litros: se acepta desde 100 L, se rechaza menos, y se muestra en la unidad registrada', function () use ($adm, $cElena, $val, $q) {
+    $muni = (int) $val("SELECT id_municipio FROM municipio WHERE nombre='Copacabana'");
+    $base = ['alias' => 'Sede Capacidades', 'direccion' => 'Calle 50 # 50-20 local 3', 'id_municipio' => $muni, 'referencia' => '', 'contacto_nombre' => 'Rosa Prueba', 'contacto_telefono' => '3005550144',
+        'sis_tipo' => [(string) TRAMPA, (string) POZO, ''], 'sis_cant' => ['1', '1', '1'], 'sis_desc' => ['', '', '']];
+    $sedes = fn () => (int) $val("SELECT COUNT(*) FROM ubicacion WHERE alias='Sede Capacidades'");
+    $limpiar = function () use ($q) {
+        $q("DELETE FROM sistema WHERE id_ubicacion IN (SELECT id_ubicacion FROM ubicacion WHERE alias='Sede Capacidades')");
+        $q("DELETE FROM ubicacion WHERE alias='Sede Capacidades'");
+    };
+    Marco::igual('m3', $val("SELECT unidad_sugerida FROM tipo_servicio WHERE nombre='Mantenimiento de trampa de grasa'"), 'las trampas de grasa se miden en m³ como los pozos');
+    $malos = [['80', 'L', 'menos de 100 litros'], ['99', 'L', '99 litros'], ['0.05', 'm3', '0,05 m³ son 50 litros'], ['0', 'm3', 'cero'], ['12,5', 'L', 'litros con decimales'], ['abc', 'm3', 'texto']];
+    foreach ($malos as [$cap, $uni, $que]) {
+        $r = $adm->post("/clientes/$cElena/ubicaciones", array_merge($base, ['sis_cap' => [$cap, '', ''], 'sis_cap_uni' => [$uni, 'm3', 'm3']]));
+        Marco::contiene((string) $r['ubicacion'], '/ubicaciones/nueva', 'se rechaza: ' . $que);
+    }
+    Marco::igual(0, $sedes(), 'ninguna sede con capacidad inválida quedó guardada');
+    // una unidad que no existe se trata como m³ (nunca se guarda un valor raro)
+    $adm->post("/clientes/$cElena/ubicaciones", array_merge($base, ['sis_cap' => ['5', '', ''], 'sis_cap_uni' => ['galones', 'm3', 'm3']]));
+    Marco::igual('m3', $val("SELECT s.capacidad_unidad FROM sistema s JOIN ubicacion b ON b.id_ubicacion=s.id_ubicacion WHERE b.alias='Sede Capacidades' ORDER BY s.id_sistema LIMIT 1"), 'unidad desconocida → m³');
+    $limpiar();
+    // 150 L en una trampa pequeña y 6 m³ en un pozo
+    $adm->post("/clientes/$cElena/ubicaciones", array_merge($base, ['sis_cap' => ['150', '6', ''], 'sis_cap_uni' => ['L', 'm3', 'm3']]));
+    Marco::igual(1, $sedes(), 'la sede válida se guarda');
+    $f = $q("SELECT s.capacidad_m3 AS c, s.capacidad_unidad AS u FROM sistema s JOIN ubicacion b ON b.id_ubicacion=s.id_ubicacion WHERE b.alias='Sede Capacidades' ORDER BY s.id_sistema");
+    Marco::igual(0.15, (float) $f[0]['c'], '150 L se guardan como 0,15 m³'); Marco::igual('L', $f[0]['u']);
+    Marco::igual(6.0, (float) $f[1]['c'], '6 m³'); Marco::igual('m3', $f[1]['u']);
+    $p = $adm->get("/clientes/$cElena")['cuerpo'];
+    Marco::contiene($p, '150 L', 'se ve en litros, como se registró'); Marco::contiene($p, '6 m³', 'se ve en m³, como se registró');
+    $limpiar();
+    // exactamente 100 L (o 0,1 m³) es el mínimo permitido
+    $adm->post("/clientes/$cElena/ubicaciones", array_merge($base, ['sis_cap' => ['100', '0,1', ''], 'sis_cap_uni' => ['L', 'm3', 'm3']]));
+    Marco::igual(1, $sedes(), '100 L y 0,1 m³ son válidos');
+    $limpiar();
+});
+
 echo "\nPruebas de integración\n";
 Marco::$tipo = 'integración';
 
@@ -517,7 +552,7 @@ Marco::caso('PI-01', ['RF-001', 'RF-017', 'RF-018', 'RF-023', 'RF-027', 'RF-034'
     Marco::contiene($n->get("/solicitudes/$id")['cuerpo'], 'Asignada', 'el cliente ve el cambio sin llamar');
     Marco::contiene($t2->get("/solicitudes/$id")['cuerpo'], 'Calle 77 Sur # 43-20', 'el técnico ve la dirección');
     $t2->post("/solicitudes/$id/iniciar");
-    $rep = reporteOk(0, ['cant' => ['5', '38'], 'uni' => ['m3', 'kg'], 'detalle' => ['', ''], 'disp_cant' => ['5'], 'recibido_por' => 'Beatriz Flujo']);
+    $rep = reporteOk(0, ['cant' => ['5', '1.5'], 'uni' => ['m3', 'm3'], 'detalle' => ['', ''], 'disp_cant' => ['5'], 'recibido_por' => 'Beatriz Flujo']);
     Marco::igual("/solicitudes/$id", $t2->post("/solicitudes/$id/reporte", $rep)['ubicacion']);
     $pag = $n->get("/solicitudes/$id")['cuerpo']; Marco::contiene($pag, 'Finalizada'); Marco::contiene($pag, 'Descargar constancia PDF');
     $pdf = $n->get("/solicitudes/$id/constancia.pdf"); Marco::igual(200, $pdf['codigo']); Marco::verdad(str_starts_with($pdf['cuerpo'], '%PDF-'), 'PDF válido');

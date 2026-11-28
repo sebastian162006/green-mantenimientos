@@ -25,7 +25,7 @@ header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style
 header('Permissions-Policy: geolocation=(), camera=(), microphone=()');
 
 set_exception_handler(static function (\Throwable $e): void {
-    error_log('[green-solicitudes] ' . get_class($e) . ': ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
+    error_log('[green-mantenimientos] ' . get_class($e) . ': ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
     if (!headers_sent()) { http_response_code(500); }
     if (Config::get('debug')) {
         echo '<pre>' . htmlspecialchars((string) $e) . '</pre>';

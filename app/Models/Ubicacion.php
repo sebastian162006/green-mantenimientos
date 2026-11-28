@@ -59,6 +59,7 @@ final class Ubicacion
                     'id_tipo_sistema' => (int) $s['id_tipo_sistema'],
                     'cantidad'        => max(1, (int) $s['cantidad']),
                     'capacidad_m3'    => $s['capacidad_m3'] !== '' ? str_replace(',', '.', (string) $s['capacidad_m3']) : null,
+                    'capacidad_unidad' => ($s['capacidad_unidad'] ?? 'm3') === 'L' ? 'L' : 'm3',
                     'descripcion'     => ($s['descripcion'] ?? '') !== '' ? $s['descripcion'] : null,
                     'activo'          => 1,
                 ]);

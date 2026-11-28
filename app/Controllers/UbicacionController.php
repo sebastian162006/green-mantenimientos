@@ -64,8 +64,25 @@ final class UbicacionController extends Controller
             $cant = $d['sis_cant'][$i] ?? '1';
             $cap = $d['sis_cap'][$i] ?? '';
             if (!ctype_digit((string) $cant) || (int) $cant < 1) { $errores["sis_cant_$i"] = 'La cantidad de sistemas debe ser un entero mayor que cero.'; }
-            if ($cap !== '' && !preg_match('/^\d+([.,]\d{1,2})?$/', (string) $cap)) { $errores["sis_cap_$i"] = 'La capacidad debe ser un número en m³.'; }
-            $sistemas[] = ['id_tipo_sistema' => (int) $tipo, 'cantidad' => $cant, 'capacidad_m3' => $cap, 'descripcion' => $d['sis_desc'][$i] ?? ''];
+            $uni = $d['sis_cap_uni'][$i] ?? 'm3';
+            if (!in_array($uni, ['m3', 'L'], true)) { $uni = 'm3'; }
+            $cap = trim((string) $cap);
+            if ($cap !== '') {
+                if ($uni === 'L' && !preg_match('/^\d+$/', $cap)) {
+                    $errores["sis_cap_$i"] = 'La capacidad en litros debe ser un número entero.';
+                } elseif ($uni === 'm3' && !preg_match('/^\d+([.,]\d{1,2})?$/', $cap)) {
+                    $errores["sis_cap_$i"] = 'La capacidad en m³ debe ser un número, por ejemplo 4,5.';
+                } else {
+                    $valor = (float) str_replace(',', '.', $cap);
+                    $litros = $uni === 'L' ? $valor : round($valor * 1000, 3);
+                    if ($litros < 100) {
+                        $errores["sis_cap_$i"] = 'La capacidad mínima es de 100 litros (0,1 m³).';
+                    } elseif ($uni === 'L') {
+                        $cap = rtrim(rtrim(number_format($valor / 1000, 3, '.', ''), '0'), '.');
+                    }
+                }
+            }
+            $sistemas[] = ['id_tipo_sistema' => (int) $tipo, 'cantidad' => $cant, 'capacidad_m3' => $cap, 'capacidad_unidad' => $uni, 'descripcion' => $d['sis_desc'][$i] ?? ''];
         }
         if (!$sistemas) { $errores['sis_tipo_0'] = 'Registre al menos un sistema que se atiende en esta sede.'; }
         if ($errores) { $this->back($volver, $errores, $d); }

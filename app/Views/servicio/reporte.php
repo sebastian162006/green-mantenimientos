@@ -12,11 +12,18 @@
     <div class="field"><label for="hora_fin">Hora de fin</label><input type="time" id="hora_fin" name="hora_fin" value="<?= old('hora_fin') ?>"><?= err('hora_fin') ?></div>
   </div>
   <fieldset><legend>Cantidad atendida por servicio</legend>
-    <?php foreach ($s['items'] as $i => $it): ?>
+    <?php
+    $hayPozoRep = false; $dispUniDef = 'm3';
+    foreach ($s['items'] as $itx) {
+        if (str_contains(mb_strtolower($itx['servicio']), 'pozo séptico')) { $hayPozoRep = true; }
+        if ($itx['unidad_sugerida'] === 'm3' && ($itx['capacidad_unidad'] ?? 'm3') === 'L') { $dispUniDef = 'L'; }
+    }
+    $dispTipoDef = $hayPozoRep ? 'Lodos de pozo séptico' : 'Grasas y residuos de trampa de grasa';
+    foreach ($s['items'] as $i => $it): ?>
     <div class="row r3 r-disp">
       <div class="field"><label>Servicio</label><div style="padding:.55rem 0;font-weight:600"><?= e($it['servicio']) ?></div></div>
       <div class="field"><label for="cant_<?= $i ?>">Cantidad</label><input type="text" inputmode="decimal" id="cant_<?= $i ?>" name="cant[<?= $i ?>]" value="<?= e($oc[$i] ?? '') ?>"><?= err("cant_$i") ?></div>
-      <div class="field"><label for="uni_<?= $i ?>">Unidad</label><select id="uni_<?= $i ?>" name="uni[<?= $i ?>]"><?php foreach (['m3' => 'm³', 'L' => 'L', 'kg' => 'kg', 'und' => 'und'] as $k => $t): ?><option value="<?= $k ?>"<?= selected($ou[$i] ?? $it['unidad_sugerida'], $k) ?>><?= $t ?></option><?php endforeach; ?></select><?= err("uni_$i") ?></div>
+      <div class="field"><label for="uni_<?= $i ?>">Unidad</label><select id="uni_<?= $i ?>" name="uni[<?= $i ?>]"><?php $uniDef = ($it['unidad_sugerida'] === 'm3' && ($it['capacidad_unidad'] ?? 'm3') === 'L') ? 'L' : $it['unidad_sugerida']; foreach (['m3' => 'm³', 'L' => 'L', 'und' => 'und'] as $k => $t): ?><option value="<?= $k ?>"<?= selected($ou[$i] ?? $uniDef, $k) ?>><?= $t ?></option><?php endforeach; ?></select><?= err("uni_$i") ?></div>
       <div class="field"><label for="det_<?= $i ?>">Detalle</label><input type="text" id="det_<?= $i ?>" name="detalle[<?= $i ?>]" value="<?= e($od[$i] ?? '') ?>" maxlength="120"></div>
     </div>
     <?php endforeach; ?>
@@ -31,9 +38,9 @@
       <div class="field"><label for="disp_fecha_<?= $j ?>">Fecha y hora</label><input type="datetime-local" id="disp_fecha_<?= $j ?>" name="disp_fecha[]" value="<?= e(old_raw('disp_fecha', [])[$j] ?? '') ?>"><?= err("disp_fecha_$j") ?></div>
     </div>
     <div class="row r4">
-      <div class="field"><label for="disp_tipo_<?= $j ?>">Tipo de residuo</label><input type="text" id="disp_tipo_<?= $j ?>" name="disp_tipo[]" value="<?= e(old_raw('disp_tipo', [])[$j] ?? 'Lodos de pozo séptico') ?>"><?= err("disp_tipo_$j") ?></div>
+      <div class="field"><label for="disp_tipo_<?= $j ?>">Tipo de residuo</label><input type="text" id="disp_tipo_<?= $j ?>" name="disp_tipo[]" value="<?= e(old_raw('disp_tipo', [])[$j] ?? $dispTipoDef) ?>"><?= err("disp_tipo_$j") ?></div>
       <div class="field"><label for="disp_cant_<?= $j ?>">Cantidad</label><input type="text" inputmode="decimal" id="disp_cant_<?= $j ?>" name="disp_cant[]" value="<?= e(old_raw('disp_cant', [])[$j] ?? '') ?>"><?= err("disp_cant_$j") ?></div>
-      <div class="field"><label for="disp_uni_<?= $j ?>">Unidad</label><select id="disp_uni_<?= $j ?>" name="disp_uni[]"><?php foreach (['m3' => 'm³', 'L' => 'L', 'kg' => 'kg'] as $k => $t): ?><option value="<?= $k ?>"<?= selected(old_raw('disp_uni', [])[$j] ?? 'm3', $k) ?>><?= $t ?></option><?php endforeach; ?></select></div>
+      <div class="field"><label for="disp_uni_<?= $j ?>">Unidad</label><select id="disp_uni_<?= $j ?>" name="disp_uni[]"><?php foreach (['m3' => 'm³', 'L' => 'L', 'kg' => 'kg'] as $k => $t): ?><option value="<?= $k ?>"<?= selected(old_raw('disp_uni', [])[$j] ?? $dispUniDef, $k) ?>><?= $t ?></option><?php endforeach; ?></select></div>
       <div class="field"><label for="disp_tiquete_<?= $j ?>">Tiquete de báscula</label><input type="text" id="disp_tiquete_<?= $j ?>" name="disp_tiquete[]" value="<?= e(old_raw('disp_tiquete', [])[$j] ?? '') ?>"></div>
     </div>
     <?php endfor; ?>

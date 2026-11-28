@@ -139,9 +139,9 @@ td.num{white-space:nowrap}
 .alert.aviso{background:#eef2f0;border-color:#cfd8d3;color:var(--tinta)}
 
 /* detalle */
-.dl{display:grid;grid-template-columns:150px 1fr;gap:.45rem 1rem;margin:0}
+.dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:.45rem 1rem;margin:0}
 .dl dt{color:var(--gris);font-size:.88rem}
-.dl dd{margin:0;font-weight:500}
+.dl dd{margin:0;font-weight:500;min-width:0;overflow-wrap:anywhere}
 .timeline{list-style:none;margin:0;padding:0 0 0 .3rem;border-left:2px solid var(--verde-md)}
 .timeline li{position:relative;padding:0 0 1rem 1.1rem}
 .timeline li:before{content:"";position:absolute;left:-.62rem;top:.35rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--verde);border:3px solid #fff;box-shadow:0 0 0 2px var(--verde-md)}
@@ -264,7 +264,7 @@ form .row.r-disp{grid-template-columns:2fr 1fr 1fr 2fr}
  .servicios-grid{grid-template-columns:1fr}
  .filtros,.filtros.f5,.filtros.f3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  form .row.r-disp{grid-template-columns:1fr}
- .dl{grid-template-columns:120px 1fr}
+ .dl{grid-template-columns:120px minmax(0,1fr)}
  .auth{grid-template-columns:1fr}
  .auth .hero{padding:1.6rem 1.4rem}
  .brand-hero{width:auto;margin-bottom:1rem}
@@ -286,3 +286,9 @@ form .row.r-disp{grid-template-columns:2fr 1fr 1fr 2fr}
  .filtros,.filtros.f5,.filtros.f3{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.side,.top .acc,.btn,.acciones-sitio,.aviso-accion,.banner .acc{display:none}.app{display:block}.card{box-shadow:none}.banner{background:none;color:var(--tinta);padding:0}.banner h1{color:var(--tinta)}.banner .eyebrow{display:none}}
+
+/* Capacidad con selector de unidad (m³ / L) */
+.cap-wrap{display:flex;gap:.4rem}
+.cap-wrap input{flex:1 1 auto;min-width:0}
+.cap-wrap select{flex:0 0 4.6rem;width:4.6rem}
+.field small.muted{display:block;margin-top:.25rem;font-size:.8rem}

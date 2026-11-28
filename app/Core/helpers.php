@@ -118,6 +118,17 @@ function rol_texto(string $rol): string
     return ['administrador' => 'Administración', 'tecnico' => 'Técnico', 'cliente' => 'Cliente'][$rol] ?? $rol;
 }
 
+/**
+ * Capacidad de un sistema tal como la registró el cliente: en m³ o, si es pequeño, en litros.
+ * $m3 viene siempre en m³ (4.5 → «4,5 m³»); con unidad «L» se muestra en litros (0.15 → «150 L»).
+ */
+function capacidad_texto(mixed $m3, ?string $unidad = 'm3'): string
+{
+    if ($m3 === null || $m3 === '') { return ''; }
+    if ($unidad === 'L') { return number_format((int) round((float) $m3 * 1000), 0, ',', '.') . ' L'; }
+    return num_es($m3) . ' m³';
+}
+
 /** Número con coma decimal y sin ceros sobrantes: 4.50 → «4,5»; 10.00 → «10». */
 function num_es(mixed $n): string
 {

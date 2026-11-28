@@ -34,7 +34,7 @@ if ($cancelada) {
     <div class="card">
       <h2>Servicio solicitado</h2>
       <?php foreach ($s['items'] as $it): ?>
-        <p style="margin:.2rem 0"><b><?= e($it['servicio']) ?></b><?php if ($it['sistema_tipo']): ?> <span class="chip"><?= e($it['sistema_tipo']) ?> × <?= (int) $it['sistema_cantidad'] ?><?= $it['capacidad_m3'] ? ' · ' . e(num_es($it['capacidad_m3'])) . ' m³' : '' ?></span><?php endif; ?></p>
+        <p style="margin:.2rem 0"><b><?= e($it['servicio']) ?></b><?php if ($it['sistema_tipo']): ?> <span class="chip"><?= e($it['sistema_tipo']) ?> × <?= (int) $it['sistema_cantidad'] ?><?= $it['capacidad_m3'] ? ' · ' . e(capacidad_texto($it['capacidad_m3'], $it['capacidad_unidad'] ?? 'm3')) : '' ?></span><?php endif; ?></p>
       <?php endforeach; ?>
       <dl class="dl" style="margin-top:1rem">
         <dt>Fecha preferida</dt><dd><?= e(fecha_es($s['fecha_preferida'])) ?> · <?= e(['manana' => 'mañana', 'tarde' => 'tarde', 'cualquiera' => 'cualquier hora'][$s['franja']] ?? $s['franja']) ?></dd>

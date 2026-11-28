@@ -9,9 +9,9 @@ return [
     'app_name'  => 'Green Mantenimientos',
     'empresa'   => 'Green Mantenimientos & Servicios Ambientales S.A.S.',
     'nit'       => '901.657.098-1',
-    // Datos de contacto tomados de la orden de servicio física de la empresa.
-    'direccion' => 'Cra. 71 # 74-65',
-    'ciudad'    => 'Medellín - Antioquia',
+    // Sede de la empresa. Si se conoce la dirección exacta, escríbala en 'direccion'.
+    'direccion' => '',
+    'ciudad'    => 'Copacabana - Antioquia',
     'celular'   => '317 363 35 52',
     'pbx'       => '604 444 13 97',
     'timezone'  => 'America/Bogota',
@@ -21,7 +21,7 @@ return [
         'driver'      => getenv('DB_DRIVER') ?: 'mysql',
         'host'        => getenv('DB_HOST') ?: '127.0.0.1',
         'port'        => (int) (getenv('DB_PORT') ?: 3306),
-        'name'        => getenv('DB_NAME') ?: 'green_solicitudes',
+        'name'        => getenv('DB_NAME') ?: 'green_mantenimientos',
         'user'        => getenv('DB_USER') ?: 'root',
         'pass'        => getenv('DB_PASS') ?: '',
         'sqlite_path' => getenv('DB_SQLITE') ?: __DIR__ . '/../storage/green.sqlite',

@@ -107,7 +107,7 @@ final class Solicitud
     public static function items(int $id): array
     {
         return Database::all(
-            'SELECT i.*, t.nombre AS servicio, t.unidad_sugerida, ts.nombre AS sistema_tipo, si.cantidad AS sistema_cantidad, si.capacidad_m3
+            'SELECT i.*, t.nombre AS servicio, t.unidad_sugerida, ts.nombre AS sistema_tipo, si.cantidad AS sistema_cantidad, si.capacidad_m3, si.capacidad_unidad
              FROM solicitud_item i
              JOIN tipo_servicio t ON t.id_tipo_servicio = i.id_tipo_servicio
              LEFT JOIN sistema si ON si.id_sistema = i.id_sistema

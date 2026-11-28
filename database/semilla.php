@@ -39,7 +39,7 @@ $clientes = [
     ['residencial', 'CC', '2000000013', 'Jorge', 'Henao Mora', '3010000013', 'jorge.henao@demo.test', 'Casa', 'Carrera 48 # 62-10, barrio Suramérica', 'Itagüí', null, [['Tanque de agua potable', 2, '2']]],
     ['comercial', 'NIT', '9000000014', 'Conjunto Residencial Mirador', null, '3010000014', 'administracion@mirador.demo.test', 'Torres 1 a 3', 'Calle 75 Sur # 40-100', 'Sabaneta', 'Portería principal', [['Tanque de agua potable', 3, '15'], ['Trampa de grasa', 1, '1.2']]],
     ['residencial', 'CC', '2000000015', 'Patricia', 'Arango Ríos', '3010000015', 'patricia.arango@demo.test', 'Finca', 'Vereda San Ignacio, km 3 vía Barbosa', 'Barbosa', 'Entrada por el trapiche', [['Pozo séptico', 2, '5']]],
-    ['comercial', 'NIT', '9000000016', 'Panadería La Espiga', null, '3010000016', 'contacto@laespiga.demo.test', 'Sede Bello', 'Carrera 50 # 45-30', 'Bello', null, [['Trampa de grasa', 1, '0.6']]],
+    ['comercial', 'NIT', '9000000016', 'Panadería La Espiga', null, '3010000016', 'contacto@laespiga.demo.test', 'Sede Bello', 'Carrera 50 # 45-30', 'Bello', null, [['Trampa de grasa', 1, '0.15', 'L']]],
     ['residencial', 'CC', '2000000017', 'Santiago', 'Ceballos Duque', '3010000017', 'santiago.ceballos@demo.test', 'Apartamento', 'Calle 30 # 82-14', 'Medellín', null, [['Tanque de agua potable', 1, '1']]],
     ['comercial', 'NIT', '9000000018', 'Hotel Campestre Los Almendros', null, '3010000018', 'gerencia@losalmendros.demo.test', 'Hotel', 'Km 2 vía Las Palmas', 'El Retiro', 'Cartel de madera en la entrada', [['Pozo séptico', 2, '8'], ['Trampa de grasa', 1, '1.5'], ['Tanque de agua potable', 2, '10']]],
 ];
@@ -47,7 +47,7 @@ $cli = [];
 foreach ($clientes as $i => [$tipo, $td, $doc, $nom, $ape, $tel, $correo, $alias, $dir, $m, $ref, $sist]) {
     $id = Cliente::crear(['tipo_cliente' => $tipo, 'tipo_documento' => $td, 'documento' => $doc, 'nombres' => $nom, 'apellidos' => $ape ?? '', 'telefono' => $tel, 'correo' => $correo, 'autoriza_datos' => 1]);
     $ub = Ubicacion::crear($id, ['alias' => $alias, 'direccion' => $dir, 'id_municipio' => $mun[$m], 'referencia' => $ref ?? '', 'contacto_nombre' => trim($nom . ' ' . ($ape ?? '')), 'contacto_telefono' => $tel],
-        array_map(fn ($s) => ['id_tipo_sistema' => $tsis[$s[0]], 'cantidad' => $s[1], 'capacidad_m3' => $s[2], 'descripcion' => ''], $sist));
+        array_map(fn ($s) => ['id_tipo_sistema' => $tsis[$s[0]], 'cantidad' => $s[1], 'capacidad_m3' => $s[2], 'capacidad_unidad' => $s[3] ?? 'm3', 'descripcion' => ''], $sist));
     $cli[$i] = ['id' => $id, 'ub' => $ub, 'tel' => $tel, 'nombre' => trim($nom . ' ' . ($ape ?? ''))];
     if ($i < 3) { $cli[$i]['usr'] = Usuario::crear($correo, CLAVE, 'cliente', $id); }
 }
@@ -76,13 +76,15 @@ $crear = function (int $c, array $servicios, string $canal, int $diaPref, string
     Solicitud::cambiarEstado($id, EstadoSolicitud::EN_EJECUCION, $tec[$t], 'El técnico inició el servicio en el sitio.');
     if ($hasta === 'En ejecución') { return $id; }
     $s = Solicitud::encontrar($id);
-    $cant = []; $disp = []; $haySolidos = false;
+    $cant = []; $disp = []; $haySolidos = false; $hayPozo = false; $uniDisp = 'm3';
     foreach ($s['items'] as $it) {
-        $cant[] = ['id_tipo_servicio' => (int) $it['id_tipo_servicio'], 'cantidad' => $rep['cant'][$it['servicio']] ?? '1', 'unidad' => $it['unidad_sugerida'], 'detalle' => ''];
-        if (in_array($it['unidad_sugerida'], ['m3', 'kg', 'L'], true)) { $haySolidos = true; }
+        $uniQ = ($it['unidad_sugerida'] === 'm3' && ($it['capacidad_unidad'] ?? 'm3') === 'L') ? 'L' : $it['unidad_sugerida'];
+        $cant[] = ['id_tipo_servicio' => (int) $it['id_tipo_servicio'], 'cantidad' => $rep['cant'][$it['servicio']] ?? '1', 'unidad' => $uniQ, 'detalle' => ''];
+        if (in_array($uniQ, ['m3', 'L'], true)) { $haySolidos = true; $uniDisp = $uniDisp === 'L' ? 'L' : $uniQ; }
+        if (str_contains(mb_strtolower($it['servicio']), 'pozo séptico')) { $hayPozo = true; }
     }
     if ($haySolidos) {
-        $disp[] = ['sitio' => 'Planta de tratamiento (demostración)', 'numero_control' => 'CD-' . random_int(10000, 99999), 'fecha_hora' => $dia($diaPref) . ' 15:30', 'tipo_residuo' => 'Lodos de pozo séptico', 'cantidad' => $rep['disp'] ?? '4', 'unidad' => 'm3', 'tiquete_bascula' => ''];
+        $disp[] = ['sitio' => 'Planta de tratamiento (demostración)', 'numero_control' => 'CD-' . random_int(10000, 99999), 'fecha_hora' => $dia($diaPref) . ' 15:30', 'tipo_residuo' => $hayPozo ? 'Lodos de pozo séptico' : 'Grasas y residuos de trampa de grasa', 'cantidad' => $rep['disp'] ?? '4', 'unidad' => $uniDisp, 'tiquete_bascula' => ''];
     }
     Reporte::registrar($s, $tec[$t], ['fecha_ejecucion' => $dia($diaPref), 'hora_inicio' => '08:30', 'hora_fin' => '10:15', 'recibido_por' => $cli[$c]['nombre'], 'documento_recibe' => '2000000099', 'conductor' => 'Fabio Zapata', 'placa' => 'DEM123', 'observaciones' => 'Servicio sin novedad. Datos de demostración.'], $cant, $disp);
     return $id;
@@ -90,10 +92,10 @@ $crear = function (int $c, array $servicios, string $canal, int $diaPref, string
 
 // Historial finalizado (semanas anteriores)
 $crear(0, ['Mantenimiento de pozo séptico'], 'telefono', -40, 'Finalizada', 1, ['cant' => ['Mantenimiento de pozo séptico' => '4.5'], 'disp' => '4.5']);
-$crear(1, ['Mantenimiento de trampa de grasa'], 'whatsapp', -32, 'Finalizada', 2, ['cant' => ['Mantenimiento de trampa de grasa' => '38'], 'disp' => '0.4']);
+$crear(1, ['Mantenimiento de trampa de grasa'], 'whatsapp', -32, 'Finalizada', 2, ['cant' => ['Mantenimiento de trampa de grasa' => '1.6'], 'disp' => '1.6']);
 $crear(3, ['Mantenimiento de tanques de agua potable'], 'telefono', -28, 'Finalizada', 1, ['cant' => ['Mantenimiento de tanques de agua potable' => '3']]);
 $crear(4, ['Mantenimiento de pozo séptico'], 'presencial', -21, 'Finalizada', 2, ['cant' => ['Mantenimiento de pozo séptico' => '9'], 'disp' => '9']);
-$crear(7, ['Mantenimiento de pozo séptico', 'Mantenimiento de trampa de grasa'], 'telefono', -15, 'Finalizada', 1, ['cant' => ['Mantenimiento de pozo séptico' => '14', 'Mantenimiento de trampa de grasa' => '55'], 'disp' => '14']);
+$crear(7, ['Mantenimiento de pozo séptico', 'Mantenimiento de trampa de grasa'], 'telefono', -15, 'Finalizada', 1, ['cant' => ['Mantenimiento de pozo séptico' => '14', 'Mantenimiento de trampa de grasa' => '1.5'], 'disp' => '15.5']);
 $crear(2, ['Mantenimiento de tanques de agua potable'], 'web', -9, 'Finalizada', 2, ['cant' => ['Mantenimiento de tanques de agua potable' => '2']]);
 // En curso
 $crear(1, ['Mantenimiento de pozo séptico'], 'web', 0, 'En ejecución', 2);
@@ -107,6 +109,8 @@ $crear(4, ['Mantenimiento de pozo séptico'], 'telefono', 6, 'Registrada');
 $crear(7, ['Mantenimiento de tanques de agua potable'], 'presencial', 8, 'Registrada');
 $crear(5, ['Instalaciones de pozos y trampas'], 'whatsapp', -3, 'Cancelada');
 $crear(6, ['Instalaciones de pozos y trampas'], 'telefono', 1, 'Cancelada');
+// Trampa pequeña (150 L): la cantidad atendida se registra en litros.
+$crear(5, ['Mantenimiento de trampa de grasa'], 'presencial', -12, 'Finalizada', 2, ['cant' => ['Mantenimiento de trampa de grasa' => '150'], 'disp' => '150']);
 
 // Fechas coherentes para el historial pasado: se registran unos días antes del servicio.
 foreach (Database::all('SELECT id_solicitud, fecha_preferida FROM solicitud WHERE fecha_preferida < ?', [$dia(0)]) as $s) {

@@ -1,6 +1,6 @@
 # Green Mantenimientos — sistema de solicitudes de servicio
 
-Sistema web para la gestión de pedidos y solicitudes de servicios de **Green Mantenimientos & Servicios Ambientales S.A.S.** (área metropolitana de Medellín). Es el producto del trabajo de grado de Ingeniería de Software de la Corporación Universitaria Remington.
+Sistema web para la gestión de pedidos y solicitudes de servicios de **Green Mantenimientos & Servicios Ambientales S.A.S.** (Copacabana, área metropolitana de Medellín). Es el producto del trabajo de grado de Ingeniería de Software de la Corporación Universitaria Remington.
 
 El núcleo de esta entrega atiende las problemáticas P1, P2, P3 y P6 del diagnóstico: **registro estructurado de la solicitud**, **asignación del técnico**, **historial de estados** y **constancia del servicio en PDF**, con acceso por rol (administrador, técnico y cliente).
 
@@ -42,7 +42,7 @@ Cuentas de demostración (clave `Demo2026*`): `admin@demo.green.test`, `tecnico1
 | Variable | Por defecto | Uso |
 |---|---|---|
 | `DB_DRIVER` | `mysql` | `mysql` en producción, `sqlite` para pruebas |
-| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` | `127.0.0.1`, `3306`, `green_solicitudes`, `root`, vacío | conexión MySQL |
+| `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS` | `127.0.0.1`, `3306`, `green_mantenimientos`, `root`, vacío | conexión MySQL |
 | `DB_SQLITE` | `storage/green.sqlite` | archivo de la base SQLite |
 | `APP_DEBUG` | `0` | `1` muestra los errores en pantalla (nunca en producción) |
 
@@ -55,6 +55,8 @@ La paleta es verde y negro: los colores están como variables al inicio de `publ
 ## Servicios que ofrece la empresa
 
 El catálogo (`database/datos_base.sql`) tiene solo los cuatro servicios de la empresa: **mantenimiento de pozo séptico**, **mantenimiento de trampa de grasa**, **mantenimiento de tanques de agua potable** e **instalaciones de pozos y trampas**.
+
+Los pozos sépticos y las trampas de grasa se miden en **m³**; las trampas y sistemas pequeños se registran en **litros**, desde 100 L (0,1 m³). Al crear una sede se elige la unidad de la capacidad (m³ o L) y el sistema la muestra tal como se registró; internamente se guarda en m³ junto con la unidad elegida. En el reporte del técnico, la cantidad atendida usa m³, L o unidades, y la disposición final (con tiquete de báscula) también admite kg.
 
 ## Estructura (patrón MVC)
 
@@ -73,7 +75,7 @@ docs/              catálogo de requisitos (requisitos.json)
 ## Pruebas
 
 ```bash
-php tests/ejecutar.php               # 54 casos: unitarias, sistema, integración y seguridad
+php tests/ejecutar.php               # 56 casos: unitarias, sistema, integración y seguridad
 php tests/rendimiento.php            # 5.000 solicitudes: tiempos de respuesta y 10 usuarios simultáneos
 php tests/medicion_solicitudes.php   # rechazo de solicitudes incompletas (indicador de la línea base)
 ```

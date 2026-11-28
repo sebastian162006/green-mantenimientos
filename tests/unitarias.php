@@ -139,5 +139,15 @@ Marco::caso('PU-14', ['RF-046', 'RNF-05'], 'La constancia en PDF lleva el logo d
     Marco::verdad(preg_match('/Pages:\s+(\d+)/', $info, $pg) === 1 && (int) $pg[1] >= 2, 'el documento largo ocupa varias páginas y se abre sin errores');
     Marco::verdad(preg_match('/^\s*1\s+0\s+image\s+540\s+172\s+rgb/m', $img) === 1, 'el logo (540×172, RGB) está en la primera página: ' . $img);
     Marco::verdad(preg_match_all('/^\s*\d+\s+\d+\s+image\s/m', $img) === 1, 'el logo se incrusta una sola vez');
-    foreach (['NIT 901.657.098-1', 'Cra. 71 # 74-65', 'Medellín - Antioquia', '317 363 35 52', '604 444 13 97', 'CONSTANCIA DE SERVICIO', 'Green Mantenimientos & Servicios Ambientales S.A.S.'] as $d) { Marco::contiene($txt, $d, 'encabezado de la constancia'); }
+    foreach (['NIT 901.657.098-1', 'Copacabana - Antioquia', '317 363 35 52', '604 444 13 97', 'CONSTANCIA DE SERVICIO', 'Green Mantenimientos & Servicios Ambientales S.A.S.'] as $d) { Marco::contiene($txt, $d, 'encabezado de la constancia'); }
+});
+Marco::caso('PU-15', ['RF-017', 'RF-018', 'RNF-05'], 'La capacidad de un sistema se muestra en la unidad registrada: m³ para pozos y trampas grandes, litros para los pequeños', function () {
+    Marco::igual('4,5 m³', capacidad_texto('4.5', 'm3'), 'pozo en m³');
+    Marco::igual('0,8 m³', capacidad_texto('0.80', 'm3'), 'trampa en m³');
+    Marco::igual('150 L', capacidad_texto('0.15', 'L'), 'trampa pequeña en litros');
+    Marco::igual('100 L', capacidad_texto('0.1', 'L'), 'el mínimo, 100 litros');
+    Marco::igual('125 L', capacidad_texto('0.125', 'L'), 'litros que no son múltiplo de 10');
+    Marco::igual('1.500 L', capacidad_texto('1.5', 'L'), 'miles de litros con separador');
+    Marco::igual('6 m³', capacidad_texto('6', null), 'sin unidad guardada se asume m³');
+    Marco::igual('', capacidad_texto(null, 'm3'), 'sin capacidad'); Marco::igual('', capacidad_texto('', 'L'), 'capacidad vacía');
 });

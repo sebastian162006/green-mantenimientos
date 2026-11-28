@@ -71,9 +71,9 @@ final class ServicioController extends Controller
             if (!preg_match('/^\d+([.,]\d{1,2})?$/', (string) $cant) || (float) str_replace(',', '.', (string) $cant) <= 0) {
                 $errores["cant_$i"] = 'Registre la cantidad atendida (mayor que cero).';
             }
-            if (!in_array($uni, ['m3', 'L', 'kg', 'und'], true)) { $errores["uni_$i"] = 'Unidad no válida.'; }
+            if (!in_array($uni, ['m3', 'L', 'und'], true)) { $errores["uni_$i"] = 'Unidad no válida.'; }
             $cantidades[] = ['id_tipo_servicio' => (int) $it['id_tipo_servicio'], 'cantidad' => $cant, 'unidad' => $uni, 'detalle' => $d['detalle'][$i] ?? ''];
-            if (in_array($uni, ['m3', 'L', 'kg'], true)) { $hayResiduos = true; }
+            if (in_array($uni, ['m3', 'L'], true)) { $hayResiduos = true; }
         }
 
         // Disposición final: obligatoria cuando se extrajeron residuos.

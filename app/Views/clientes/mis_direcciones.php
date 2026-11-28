@@ -4,6 +4,6 @@
 <div class="card">
   <h2><?= e($u['alias']) ?> <span class="muted" style="font-weight:400">· <?= e($u['municipio']) ?></span></h2>
   <p><?= e($u['direccion']) ?><?= $u['referencia'] ? ' <span class="muted">(' . e($u['referencia']) . ')</span>' : '' ?><br><span class="muted small">Contacto: <?= e($u['contacto_nombre']) ?> · <?= e($u['contacto_telefono']) ?></span></p>
-  <?php foreach ($u['sistemas'] as $s): ?><span class="chip"><?= e($s['tipo']) ?> × <?= (int) $s['cantidad'] ?><?= $s['capacidad_m3'] ? ' · ' . e(num_es($s['capacidad_m3'])) . ' m³' : '' ?></span><?php endforeach; ?>
+  <?php foreach ($u['sistemas'] as $s): ?><span class="chip"><?= e($s['tipo']) ?> × <?= (int) $s['cantidad'] ?><?= $s['capacidad_m3'] ? ' · ' . e(capacidad_texto($s['capacidad_m3'], $s['capacidad_unidad'] ?? 'm3')) : '' ?></span><?php endforeach; ?>
 </div>
 <?php endforeach; ?>

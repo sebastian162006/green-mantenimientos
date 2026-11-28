@@ -46,7 +46,7 @@ final class ConstanciaPdf
         $datos = [
             [Config::get('empresa'), true],
             ['NIT ' . Config::get('nit'), false],
-            [Config::get('direccion') . ' (' . Config::get('ciudad') . ')', false],
+            [Config::get('direccion') ? Config::get('direccion') . ' (' . Config::get('ciudad') . ')' : Config::get('ciudad'), false],
             ['Cel. ' . Config::get('celular') . '  ·  PBX ' . Config::get('pbx'), false],
         ];
         foreach ($datos as $i => [$t, $neg]) {
@@ -68,7 +68,7 @@ final class ConstanciaPdf
         $y = self::seccion($pdf, $y + 6, 'Servicio');
         $sistemas = [];
         foreach ($s['items'] as $it) {
-            $sistemas[] = $it['servicio'] . ($it['sistema_tipo'] ? ' — ' . $it['sistema_tipo'] . ' (' . $it['sistema_cantidad'] . ' unid.' . ($it['capacidad_m3'] ? ', ' . num_es($it['capacidad_m3']) . ' m³' : '') . ')' : '');
+            $sistemas[] = $it['servicio'] . ($it['sistema_tipo'] ? ' — ' . $it['sistema_tipo'] . ' (' . $it['sistema_cantidad'] . ' unid.' . ($it['capacidad_m3'] ? ', ' . capacidad_texto($it['capacidad_m3'], $it['capacidad_unidad'] ?? 'm3') : '') . ')' : '');
         }
         $y = self::pares($pdf, $y, $ancho, [
             ['Servicios', implode("\n", $sistemas)], ['Técnico', trim($r['tec_nombres'] . ' ' . $r['tec_apellidos'])],
