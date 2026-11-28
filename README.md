@@ -48,9 +48,13 @@ Cuentas de demostración (clave `Demo2026*`): `admin@demo.green.test`, `tecnico1
 
 ## Marca y datos de la empresa
 
-El logo es el de la empresa, recortado de su orden de servicio impresa, con fondo transparente. Está en `public/assets/img/` (`logo.png` para las pantallas, `emblema.png`, íconos de la pestaña y del celular) y, ya incrustado, en `app/Domain/logo_pdf.php` para la constancia en PDF. Si la empresa entrega el logo original en alta resolución, basta con reemplazar `logo.png` (se muestra a 220 px de ancho; conviene 660 px o más) y regenerar `logo_pdf.php`.
+El logo es el oficial de la empresa (versión blanca con fondo transparente, 900 px de ancho). Está en `public/assets/img/`: `logo-blanco.png` (barra lateral y acceso, sobre fondo oscuro), `logo-verde.png` (para fondos claros), `emblema-blanco.png` y los íconos de la pestaña y del celular. Para la constancia en PDF va incrustado en `app/Domain/logo_pdf.php` (sobre la franja negra del encabezado). Si cambia el logo, reemplace `logo-blanco.png` y regenere ese archivo.
 
-La razón social, el NIT, la dirección y los teléfonos que salen en pantalla y en la constancia se cambian en `config/config.php` (`empresa`, `nit`, `direccion`, `ciudad`, `celular`, `pbx`).
+La paleta es verde y negro: los colores están como variables al inicio de `public/assets/app.css`. La razón social, el NIT, la dirección y los teléfonos que salen en pantalla y en la constancia se cambian en `config/config.php` (`empresa`, `nit`, `direccion`, `ciudad`, `celular`, `pbx`).
+
+## Servicios que ofrece la empresa
+
+El catálogo (`database/datos_base.sql`) tiene solo los cuatro servicios de la empresa: **mantenimiento de pozo séptico**, **mantenimiento de trampa de grasa**, **mantenimiento de tanques de agua potable** e **instalaciones de pozos y trampas**.
 
 ## Estructura (patrón MVC)
 
@@ -69,7 +73,7 @@ docs/              catálogo de requisitos (requisitos.json)
 ## Pruebas
 
 ```bash
-php tests/ejecutar.php               # 53 casos: unitarias, sistema, integración y seguridad
+php tests/ejecutar.php               # 54 casos: unitarias, sistema, integración y seguridad
 php tests/rendimiento.php            # 5.000 solicitudes: tiempos de respuesta y 10 usuarios simultáneos
 php tests/medicion_solicitudes.php   # rechazo de solicitudes incompletas (indicador de la línea base)
 ```

@@ -8,10 +8,10 @@ use App\Core\{Config, Pdf};
 /** Compone la constancia de servicio: datos del cliente, cantidades, disposición final e historial. */
 final class ConstanciaPdf
 {
-    private const VERDE = [31, 122, 77];
-    private const VERDE_CLARO = [232, 245, 236];
+    private const VERDE = [26, 127, 69];
+    private const VERDE_CLARO = [232, 245, 238];
     private const GRIS = [95, 105, 100];
-    private const AMBAR = [242, 177, 52];
+    private const NEGRO = [11, 18, 15];
     private const MX = 42.0;
 
     /** Logo de la empresa (recortado de la orden de servicio) listo para incrustar en el PDF. */
@@ -37,10 +37,12 @@ final class ConstanciaPdf
             $p->texto(Pdf::W - self::MX - $p->ancho($txt, 8), 812, $txt, 8, false, self::GRIS);
         });
 
-        // Encabezado: logo y datos de la empresa, y debajo la franja con el título del documento
+        // Encabezado: franja negra con el logo (versión blanca) y los datos de la empresa
         $logo = self::logo();
         $lw = 150.0;
-        $pdf->imagen('Im1', $logo, self::MX, 20, $lw, $lw * $logo['alto'] / $logo['ancho']);
+        $pdf->rect(0, 0, Pdf::W, 96, self::NEGRO);
+        $pdf->rect(0, 96, Pdf::W, 4, self::VERDE);
+        $pdf->imagen('Im1', $logo, self::MX, 24, $lw, $lw * $logo['alto'] / $logo['ancho']);
         $datos = [
             [Config::get('empresa'), true],
             ['NIT ' . Config::get('nit'), false],
@@ -48,15 +50,14 @@ final class ConstanciaPdf
             ['Cel. ' . Config::get('celular') . '  ·  PBX ' . Config::get('pbx'), false],
         ];
         foreach ($datos as $i => [$t, $neg]) {
-            $pdf->texto(Pdf::W - self::MX - $pdf->ancho($t, $neg ? 9 : 8.5, $neg), 30 + $i * 11.5, $t, $neg ? 9 : 8.5, $neg, $neg ? [20, 87, 58] : self::GRIS);
+            $pdf->texto(Pdf::W - self::MX - $pdf->ancho($t, $neg ? 9 : 8.5, $neg), 32 + $i * 12, $t, $neg ? 9 : 8.5, $neg, $neg ? [255, 255, 255] : [185, 203, 193]);
         }
-        $pdf->rect(0, 86, Pdf::W, 28, self::VERDE);
-        $pdf->rect(0, 114, Pdf::W, 3, self::AMBAR);
-        $pdf->texto(self::MX, 104.5, 'CONSTANCIA DE SERVICIO', 12, true, [255, 255, 255]);
+        $pdf->texto(self::MX, 124, 'CONSTANCIA DE SERVICIO', 12, true, self::NEGRO);
         $num = 'N.º ' . $s['numero'];
-        $pdf->texto(Pdf::W - self::MX - $pdf->ancho($num, 15, true), 105, $num, 15, true, [255, 255, 255]);
+        $pdf->texto(Pdf::W - self::MX - $pdf->ancho($num, 15, true), 125, $num, 15, true, self::VERDE);
+        $pdf->linea(self::MX, 134, Pdf::W - self::MX, 134, [200, 212, 205], 0.8);
 
-        $y = 136.0;
+        $y = 152.0;
         $y = self::seccion($pdf, $y, 'Cliente y sede');
         $y = self::pares($pdf, $y, $ancho, [
             ['Cliente', trim($s['cli_nombres'] . ' ' . $s['cli_apellidos'])], ['Documento', $s['cli_documento']],
@@ -124,7 +125,7 @@ final class ConstanciaPdf
         $y = self::espacio($pdf, $y, 60);
         $pdf->rect(self::MX, $y, Pdf::W - 2 * self::MX, 18, self::VERDE_CLARO);
         $pdf->rect(self::MX, $y, 3, 18, self::VERDE);
-        $pdf->texto(self::MX + 10, $y + 12.5, mb_strtoupper($titulo), 9, true, self::VERDE);
+        $pdf->texto(self::MX + 10, $y + 12.5, mb_strtoupper($titulo), 9, true, self::NEGRO);
         return $y + 26;
     }
 
@@ -155,7 +156,7 @@ final class ConstanciaPdf
         $y = self::espacio($pdf, $y, 40);
         $anchos = array_map(fn ($p) => $p * $ancho, $prop);
         $dibujarCab = function (float $y) use ($pdf, $cab, $anchos, $ancho): float {
-            $pdf->rect(self::MX, $y, $ancho, 16, self::VERDE);
+            $pdf->rect(self::MX, $y, $ancho, 16, self::NEGRO);
             $x = self::MX;
             foreach ($cab as $i => $t) {
                 $pdf->texto($x + 5, $y + 11, $t, 8, true, [255, 255, 255]);

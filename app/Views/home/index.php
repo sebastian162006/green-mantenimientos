@@ -4,8 +4,9 @@ $mapa = ['Registrada' => 'st-reg', 'Asignada' => 'st-asig', 'En ejecución' => '
 $visibles = array_filter($conteo, fn ($n, $estado) => !($rol === 'tecnico' && $estado === 'Registrada'), ARRAY_FILTER_USE_BOTH);
 $total = array_sum($visibles);
 ?>
-<div class="top">
+<div class="banner">
   <div>
+    <span class="eyebrow"><?= e(match ($rol) { 'administrador' => 'Panel de administración', 'tecnico' => 'Panel del técnico', default => 'Mi cuenta' }) ?></span>
     <h1><?= e(saludo()) ?>, <?= e($usuario['nombres'] ?: 'bienvenido') ?></h1>
     <p class="muted"><span class="fecha-hoy"><?= e(mb_strtoupper(mb_substr(fecha_larga_es(), 0, 1)) . mb_substr(fecha_larga_es(), 1)) ?></span> · <?= match ($rol) {
       'administrador' => 'Resumen de las solicitudes de la empresa.',

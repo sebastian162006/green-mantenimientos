@@ -13,7 +13,7 @@
 <div class="auth">
   <section class="hero">
     <div class="hero-in">
-      <div class="brand brand-hero"><img src="<?= asset('img/logo.png') ?>" alt="Green Mantenimiento · Soluciones Ambientales" width="660" height="234"></div>
+      <div class="brand brand-hero"><img src="<?= asset('img/logo-blanco.png') ?>" alt="Green Mantenimiento · Soluciones Ambientales" width="720" height="229"></div>
       <h1>Cada solicitud, con su estado y su historial.</h1>
       <p class="lead">Pida un servicio, siga su avance y descargue la constancia, todo desde un solo lugar.</p>
       <ul class="ventajas">

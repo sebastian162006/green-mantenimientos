@@ -62,7 +62,7 @@ $cElena = (int) $val("SELECT id_cliente FROM usuario WHERE correo='elena.vargas@
 $cJorge = (int) $val("SELECT id_cliente FROM usuario WHERE correo='jorge.henao@demo.test'");
 $uElena = (int) $val('SELECT id_ubicacion FROM ubicacion WHERE id_cliente=? ORDER BY 1 LIMIT 1', [$cElena]);
 $uJorge = (int) $val('SELECT id_ubicacion FROM ubicacion WHERE id_cliente=? ORDER BY 1 LIMIT 1', [$cJorge]);
-const POZO = 1, TRAMPA = 2, TANQUE = 3, DESTAP = 4, OTRO = 5;
+const POZO = 1, TRAMPA = 2, TANQUE = 3, INSTAL = 4;
 
 Marco::$tipo = 'funcional';
 echo "\nPruebas funcionales y de sistema\n";
@@ -251,8 +251,8 @@ Marco::caso('PF-11', ['RF-026'], 'No se puede pedir un servicio si la sede no ti
     Marco::contiene((string) $r['ubicacion'], '/solicitudes/nueva');
     Marco::contiene($jorge->get((string) $r['ubicacion'])['cuerpo'], 'no tiene registrado un sistema', 'el mensaje explica qué falta');
     Marco::igual($antes, (int) $val('SELECT COUNT(*) FROM solicitud'));
-    $r = $jorge->post('/solicitudes', ['id_ubicacion' => $uJorge, 'servicios' => [TANQUE, DESTAP], 'fecha_preferida' => $dia(3), 'franja' => 'tarde', 'contacto_nombre' => 'Jorge', 'contacto_telefono' => '3005550101']);
-    Marco::verdad(preg_match('#/solicitudes/\d+$#', (string) $r['ubicacion']) === 1, 'tanque y destaponamiento sí proceden');
+    $r = $jorge->post('/solicitudes', ['id_ubicacion' => $uJorge, 'servicios' => [TANQUE, INSTAL], 'fecha_preferida' => $dia(3), 'franja' => 'tarde', 'contacto_nombre' => 'Jorge', 'contacto_telefono' => '3005550101']);
+    Marco::verdad(preg_match('#/solicitudes/\d+$#', (string) $r['ubicacion']) === 1, 'tanque e instalaciones sí proceden');
     Marco::igual('web', $val('SELECT canal FROM solicitud WHERE id_solicitud=?', [idDe($r['ubicacion'])]), 'el canal del cliente es web aunque intente forzar otro');
 });
 
@@ -353,7 +353,7 @@ Marco::caso('PF-17', ['RF-045', 'RF-046', 'RF-047'], 'Constancia en PDF: se gene
     $f = tempnam(sys_get_temp_dir(), 'c'); file_put_contents($f, $elena->get("/solicitudes/$id/constancia.pdf")['cuerpo']);
     $txt = (string) shell_exec('pdftotext -layout ' . escapeshellarg($f) . ' - 2>&1'); unlink($f);
     $num = (string) $val('SELECT numero FROM solicitud WHERE id_solicitud=?', [$id]);
-    foreach ([$num, $codigo, 'Elena Vargas Soto', 'Vereda La Palma', 'Evacuación de pozo séptico', '4,5 m³', 'Planta de pruebas', 'CD-1', 'Elena Vargas', 'Sin novedad', 'Finalizada'] as $dato) { Marco::contiene($txt, $dato, 'la constancia debe traer'); }
+    foreach ([$num, $codigo, 'Elena Vargas Soto', 'Vereda La Palma', 'Mantenimiento de pozo séptico', '4,5 m³', 'Planta de pruebas', 'CD-1', 'Elena Vargas', 'Sin novedad', 'Finalizada'] as $dato) { Marco::contiene($txt, $dato, 'la constancia debe traer'); }
     Marco::igual(403, $jorge->get("/solicitudes/$id/constancia.pdf")['codigo'], 'otro cliente'); Marco::igual(403, $GLOBALS['t2']->get("/solicitudes/$id/constancia.pdf")['codigo'], 'otro técnico');
     Marco::contiene((string) (new Navegador($GLOBALS['BASE']))->get("/solicitudes/$id/constancia.pdf")['ubicacion'], '/login', 'anónimo');
 });
@@ -407,20 +407,20 @@ Marco::caso('PF-20', ['RF-037', 'RF-038'], 'Historial de estados: la solicitud f
 Marco::caso('PF-21', ['RNF-05', 'RNF-06'], 'Marca de la empresa: el logo real, el ícono y los datos de contacto aparecen en el acceso y en el panel; los archivos de imagen se sirven bien y el logo conserva su transparencia', function () use ($BASE, $adm, $elena, $t1) {
     $login = (new Navegador($BASE))->get('/login');
     $h = $login['cuerpo'];
-    foreach (['/assets/img/logo.png?v=', 'alt="Green Mantenimiento · Soluciones Ambientales"', 'rel="icon" href="/favicon.ico"', 'rel="apple-touch-icon"', 'name="theme-color"'] as $x) { Marco::contiene($h, $x, 'el acceso debe traer'); }
+    foreach (['/assets/img/logo-blanco.png?v=', 'alt="Green Mantenimiento · Soluciones Ambientales"', 'rel="icon" href="/favicon.ico"', 'rel="apple-touch-icon"', 'name="theme-color"'] as $x) { Marco::contiene($h, $x, 'el acceso debe traer'); }
     Marco::contiene($h, '· Green Mantenimientos</title>', 'el título lleva el nombre de la empresa'); Marco::noContiene($h, 'Green Solicitudes', 'ya no aparece el nombre provisional');
     foreach (['604 444 13 97', '317 363 35 52', 'Cra. 71 # 74-65', 'Medellín - Antioquia', 'https://wa.me/573173633552', 'tel:+576044441397'] as $x) { Marco::contiene($h, $x, 'datos de contacto en el acceso'); }
     Marco::contiene($h, 'data-ver-clave="clave"', 'botón para mostrar la contraseña'); Marco::contiene($h, 'type="password"', 'la contraseña sigue oculta por defecto');
     $est = new Navegador($BASE);
-    foreach (['/assets/img/logo.png' => 'image/png', '/assets/img/emblema.png' => 'image/png', '/assets/img/apple-touch-icon.png' => 'image/png', '/assets/img/icon-192.png' => 'image/png', '/favicon.ico' => 'image/'] as $ruta => $tipo) {
+    foreach (['/assets/img/logo-blanco.png' => 'image/png', '/assets/img/logo-verde.png' => 'image/png', '/assets/img/emblema-blanco.png' => 'image/png', '/assets/img/apple-touch-icon.png' => 'image/png', '/assets/img/icon-192.png' => 'image/png', '/favicon.ico' => 'image/'] as $ruta => $tipo) {
         $r = $est->get($ruta); Marco::igual(200, $r['codigo'], $ruta); Marco::contiene(strtolower($r['cabeceras']), $tipo, "tipo de $ruta");
     }
-    $png = $est->get('/assets/img/logo.png')['cuerpo'];
+    $png = $est->get('/assets/img/logo-blanco.png')['cuerpo'];
     Marco::igual("\x89PNG", substr($png, 0, 4), 'es un PNG'); Marco::igual(6, ord($png[25]), 'color RGBA: el logo tiene fondo transparente');
-    Marco::igual(660, unpack('N', substr($png, 16, 4))[1], 'ancho del logo');
+    Marco::igual(720, unpack('N', substr($png, 16, 4))[1], 'ancho del logo');
     foreach ([[$adm, 'administración'], [$elena, 'cliente'], [$t1, 'técnico']] as [$actor, $quien]) {
         $p = $actor->get('/')['cuerpo'];
-        Marco::contiene($p, '<img src="/assets/img/logo.png?v=', "logo en la barra lateral ($quien)"); Marco::contiene($p, '· Green Mantenimientos</title>', "título ($quien)"); Marco::contiene($p, 'class="avatar"', "círculo del usuario ($quien)");
+        Marco::contiene($p, '<img src="/assets/img/logo-blanco.png?v=', "logo en la barra lateral ($quien)"); Marco::contiene($p, '· Green Mantenimientos</title>', "título ($quien)"); Marco::contiene($p, 'class="avatar"', "círculo del usuario ($quien)");
     }
     Marco::contiene($elena->get('/')['cuerpo'], '¿Necesita ayuda?', 'el cliente ve cómo contactar a la empresa');
     Marco::noContiene($adm->get('/')['cuerpo'], '¿Necesita ayuda?', 'el personal no necesita ese recuadro');
@@ -473,6 +473,25 @@ Marco::caso('PF-23', ['RF-036', 'RF-037', 'RNF-05'], 'Detalle de la solicitud: b
     $fin = (int) $q("SELECT s.id_solicitud FROM solicitud s JOIN estado_solicitud es ON es.id_estado=s.id_estado WHERE es.nombre='Finalizada' ORDER BY s.id_solicitud LIMIT 1")[0]['id_solicitud'];
     $p = $adm->get("/solicitudes/$fin")['cuerpo'];
     Marco::igual(4, substr_count($p, '<li class="hecho">'), 'cuatro pasos cumplidos'); Marco::noContiene($p, 'class="actual"'); Marco::contiene($p, $paso('hecho', '✓', 'Finalizada'));
+});
+
+Marco::caso('PF-24', ['RF-023', 'RF-026', 'RNF-05'], 'Catálogo de servicios: la empresa ofrece solo cuatro (pozo séptico, trampa de grasa, tanques de agua potable e instalaciones); el formulario los muestra como tarjetas y no ofrece otros', function () use ($elena, $adm, $q, $val) {
+    $esperados = ['Mantenimiento de pozo séptico', 'Mantenimiento de trampa de grasa', 'Mantenimiento de tanques de agua potable', 'Instalaciones de pozos y trampas'];
+    Marco::igual($esperados, array_column($q('SELECT nombre FROM tipo_servicio ORDER BY id_tipo_servicio'), 'nombre'), 'catálogo de servicios');
+    Marco::igual(['Pozo séptico', 'Trampa de grasa', 'Tanque de agua potable'], array_column($q('SELECT nombre FROM tipo_sistema ORDER BY id_tipo_sistema'), 'nombre'), 'tipos de sistema de las sedes');
+    Marco::igual(NULL, $val('SELECT id_tipo_sistema FROM tipo_servicio WHERE nombre=?', ['Instalaciones de pozos y trampas']), 'instalar no exige un sistema ya registrado');
+    foreach ([$elena, $adm] as $actor) {
+        $f = $actor->get($actor === $adm ? '/solicitudes/nueva?cliente=' . (int) $val("SELECT id_cliente FROM usuario WHERE correo='elena.vargas@demo.test'") : '/solicitudes/nueva')['cuerpo'];
+        Marco::igual(4, substr_count($f, 'class="servicio-op"'), 'cuatro tarjetas de servicio');
+        foreach ($esperados as $n) { Marco::contiene($f, '<b>' . $n . '</b>', 'el formulario ofrece ' . $n); }
+        foreach (['Destaponamiento', 'Otro servicio', 'Evacuación de pozo', 'Limpieza de trampa', 'Lavado de tanque'] as $viejo) { Marco::noContiene($f, $viejo, 'ya no existe ' . $viejo); }
+        Marco::contiene($f, 'name="servicios[]"', 'se pueden elegir varios');
+    }
+    // un servicio fuera del catálogo se rechaza
+    $antes = (int) $val('SELECT COUNT(*) FROM solicitud');
+    $uE = (int) $val('SELECT id_ubicacion FROM ubicacion WHERE id_cliente=(SELECT id_cliente FROM usuario WHERE correo=?) ORDER BY 1 LIMIT 1', ['elena.vargas@demo.test']);
+    $r = $elena->post('/solicitudes', ['id_ubicacion' => $uE, 'servicios' => [5], 'fecha_preferida' => date('Y-m-d', strtotime('+3 days')), 'franja' => 'tarde', 'contacto_nombre' => 'Elena', 'contacto_telefono' => '3005550101']);
+    Marco::contiene((string) $r['ubicacion'], '/solicitudes/nueva', 'servicio inexistente'); Marco::igual($antes, (int) $val('SELECT COUNT(*) FROM solicitud'), 'no se crea nada');
 });
 
 echo "\nPruebas de integración\n";

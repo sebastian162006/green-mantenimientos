@@ -34,7 +34,7 @@ $activo = function (string $href) use ($ruta): bool {
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="/" aria-label="Green Mantenimiento, soluciones ambientales. Ir al inicio"><img src="<?= asset('img/logo.png') ?>" alt="Green Mantenimiento · Soluciones Ambientales" width="660" height="234"></a>
+    <a class="brand" href="/" aria-label="Green Mantenimiento, soluciones ambientales. Ir al inicio"><img src="<?= asset('img/logo-blanco.png') ?>" alt="Green Mantenimiento · Soluciones Ambientales" width="720" height="229"></a>
     <input type="checkbox" id="menu" class="menu-chk" aria-label="Abrir menú">
     <label for="menu" class="burger" aria-hidden="true">☰ Menú</label>
     <nav class="nav" aria-label="Navegación principal">

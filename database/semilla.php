@@ -89,24 +89,24 @@ $crear = function (int $c, array $servicios, string $canal, int $diaPref, string
 };
 
 // Historial finalizado (semanas anteriores)
-$crear(0, ['Evacuación de pozo séptico'], 'telefono', -40, 'Finalizada', 1, ['cant' => ['Evacuación de pozo séptico' => '4.5'], 'disp' => '4.5']);
-$crear(1, ['Limpieza de trampa de grasa'], 'whatsapp', -32, 'Finalizada', 2, ['cant' => ['Limpieza de trampa de grasa' => '38'], 'disp' => '0.4']);
-$crear(3, ['Lavado de tanque de agua potable'], 'telefono', -28, 'Finalizada', 1, ['cant' => ['Lavado de tanque de agua potable' => '3']]);
-$crear(4, ['Evacuación de pozo séptico'], 'presencial', -21, 'Finalizada', 2, ['cant' => ['Evacuación de pozo séptico' => '9'], 'disp' => '9']);
-$crear(7, ['Evacuación de pozo séptico', 'Limpieza de trampa de grasa'], 'telefono', -15, 'Finalizada', 1, ['cant' => ['Evacuación de pozo séptico' => '14', 'Limpieza de trampa de grasa' => '55'], 'disp' => '14']);
-$crear(2, ['Lavado de tanque de agua potable'], 'web', -9, 'Finalizada', 2, ['cant' => ['Lavado de tanque de agua potable' => '2']]);
+$crear(0, ['Mantenimiento de pozo séptico'], 'telefono', -40, 'Finalizada', 1, ['cant' => ['Mantenimiento de pozo séptico' => '4.5'], 'disp' => '4.5']);
+$crear(1, ['Mantenimiento de trampa de grasa'], 'whatsapp', -32, 'Finalizada', 2, ['cant' => ['Mantenimiento de trampa de grasa' => '38'], 'disp' => '0.4']);
+$crear(3, ['Mantenimiento de tanques de agua potable'], 'telefono', -28, 'Finalizada', 1, ['cant' => ['Mantenimiento de tanques de agua potable' => '3']]);
+$crear(4, ['Mantenimiento de pozo séptico'], 'presencial', -21, 'Finalizada', 2, ['cant' => ['Mantenimiento de pozo séptico' => '9'], 'disp' => '9']);
+$crear(7, ['Mantenimiento de pozo séptico', 'Mantenimiento de trampa de grasa'], 'telefono', -15, 'Finalizada', 1, ['cant' => ['Mantenimiento de pozo séptico' => '14', 'Mantenimiento de trampa de grasa' => '55'], 'disp' => '14']);
+$crear(2, ['Mantenimiento de tanques de agua potable'], 'web', -9, 'Finalizada', 2, ['cant' => ['Mantenimiento de tanques de agua potable' => '2']]);
 // En curso
-$crear(1, ['Evacuación de pozo séptico'], 'web', 0, 'En ejecución', 2);
-$crear(5, ['Limpieza de trampa de grasa'], 'whatsapp', 0, 'En ejecución', 1);
-$crear(3, ['Limpieza de trampa de grasa'], 'telefono', 2, 'Asignada', 2);
-$crear(6, ['Lavado de tanque de agua potable'], 'telefono', 3, 'Asignada', 1);
-$crear(0, ['Evacuación de pozo séptico'], 'web', 5, 'Asignada', 1);
+$crear(1, ['Mantenimiento de pozo séptico'], 'web', 0, 'En ejecución', 2);
+$crear(5, ['Mantenimiento de trampa de grasa'], 'whatsapp', 0, 'En ejecución', 1);
+$crear(3, ['Mantenimiento de trampa de grasa'], 'telefono', 2, 'Asignada', 2);
+$crear(6, ['Mantenimiento de tanques de agua potable'], 'telefono', 3, 'Asignada', 1);
+$crear(0, ['Mantenimiento de pozo séptico'], 'web', 5, 'Asignada', 1);
 // Pendientes y canceladas
-$crear(2, ['Destaponamiento'], 'web', 4, 'Registrada');
-$crear(4, ['Evacuación de pozo séptico'], 'telefono', 6, 'Registrada');
-$crear(7, ['Lavado de tanque de agua potable'], 'presencial', 8, 'Registrada');
-$crear(5, ['Destaponamiento'], 'whatsapp', -3, 'Cancelada');
-$crear(6, ['Otro servicio'], 'telefono', 1, 'Cancelada');
+$crear(2, ['Instalaciones de pozos y trampas'], 'web', 4, 'Registrada');
+$crear(4, ['Mantenimiento de pozo séptico'], 'telefono', 6, 'Registrada');
+$crear(7, ['Mantenimiento de tanques de agua potable'], 'presencial', 8, 'Registrada');
+$crear(5, ['Instalaciones de pozos y trampas'], 'whatsapp', -3, 'Cancelada');
+$crear(6, ['Instalaciones de pozos y trampas'], 'telefono', 1, 'Cancelada');
 
 // Fechas coherentes para el historial pasado: se registran unos días antes del servicio.
 foreach (Database::all('SELECT id_solicitud, fecha_preferida FROM solicitud WHERE fecha_preferida < ?', [$dia(0)]) as $s) {
