@@ -315,7 +315,7 @@
   {
    "id": "RF-018",
    "nombre": "Registro de sistemas de la sede",
-   "descripcion": "El sistema debe permitir registrar los sistemas de cada sede (tipo, cantidad y capacidad en m³).",
+   "descripcion": "El sistema debe permitir registrar los sistemas de cada sede (tipo, cantidad y capacidad en m³ o en litros, desde 100 L).",
    "usuario": "Administrador, cliente",
    "ru": "RU-04",
    "moscow": "Must",
@@ -387,7 +387,7 @@
   {
    "id": "RF-026",
    "nombre": "Coherencia entre servicio y sistema",
-   "descripcion": "El sistema debe exigir que la sede tenga registrado el sistema que corresponde a cada servicio solicitado (pozo séptico, trampa de grasa o tanque).",
+   "descripcion": "El sistema debe exigir que la sede tenga registrado el sistema que corresponde a cada servicio solicitado (pozo séptico, trampa de grasa o tanque de agua potable); las instalaciones de pozos y trampas no lo exigen.",
    "usuario": "Cliente, administrador",
    "ru": "RU-03",
    "moscow": "Must",
