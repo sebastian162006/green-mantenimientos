@@ -404,6 +404,77 @@ Marco::caso('PF-20', ['RF-037', 'RF-038'], 'Historial de estados: la solicitud f
     Marco::igual(403, $jorge->get("/solicitudes/$id")['codigo']);
 });
 
+Marco::caso('PF-21', ['RNF-05', 'RNF-06'], 'Marca de la empresa: el logo real, el ícono y los datos de contacto aparecen en el acceso y en el panel; los archivos de imagen se sirven bien y el logo conserva su transparencia', function () use ($BASE, $adm, $elena, $t1) {
+    $login = (new Navegador($BASE))->get('/login');
+    $h = $login['cuerpo'];
+    foreach (['/assets/img/logo.png?v=', 'alt="Green Mantenimiento · Soluciones Ambientales"', 'rel="icon" href="/favicon.ico"', 'rel="apple-touch-icon"', 'name="theme-color"'] as $x) { Marco::contiene($h, $x, 'el acceso debe traer'); }
+    Marco::contiene($h, '· Green Mantenimientos</title>', 'el título lleva el nombre de la empresa'); Marco::noContiene($h, 'Green Solicitudes', 'ya no aparece el nombre provisional');
+    foreach (['604 444 13 97', '317 363 35 52', 'Cra. 71 # 74-65', 'Medellín - Antioquia', 'https://wa.me/573173633552', 'tel:+576044441397'] as $x) { Marco::contiene($h, $x, 'datos de contacto en el acceso'); }
+    Marco::contiene($h, 'data-ver-clave="clave"', 'botón para mostrar la contraseña'); Marco::contiene($h, 'type="password"', 'la contraseña sigue oculta por defecto');
+    $est = new Navegador($BASE);
+    foreach (['/assets/img/logo.png' => 'image/png', '/assets/img/emblema.png' => 'image/png', '/assets/img/apple-touch-icon.png' => 'image/png', '/assets/img/icon-192.png' => 'image/png', '/favicon.ico' => 'image/'] as $ruta => $tipo) {
+        $r = $est->get($ruta); Marco::igual(200, $r['codigo'], $ruta); Marco::contiene(strtolower($r['cabeceras']), $tipo, "tipo de $ruta");
+    }
+    $png = $est->get('/assets/img/logo.png')['cuerpo'];
+    Marco::igual("\x89PNG", substr($png, 0, 4), 'es un PNG'); Marco::igual(6, ord($png[25]), 'color RGBA: el logo tiene fondo transparente');
+    Marco::igual(660, unpack('N', substr($png, 16, 4))[1], 'ancho del logo');
+    foreach ([[$adm, 'administración'], [$elena, 'cliente'], [$t1, 'técnico']] as [$actor, $quien]) {
+        $p = $actor->get('/')['cuerpo'];
+        Marco::contiene($p, '<img src="/assets/img/logo.png?v=', "logo en la barra lateral ($quien)"); Marco::contiene($p, '· Green Mantenimientos</title>', "título ($quien)"); Marco::contiene($p, 'class="avatar"', "círculo del usuario ($quien)");
+    }
+    Marco::contiene($elena->get('/')['cuerpo'], '¿Necesita ayuda?', 'el cliente ve cómo contactar a la empresa');
+    Marco::noContiene($adm->get('/')['cuerpo'], '¿Necesita ayuda?', 'el personal no necesita ese recuadro');
+});
+Marco::caso('PF-22', ['RF-030', 'RF-032', 'RNF-05'], 'Tablero de inicio: gráfico por estado que cuadra con la base, agenda de próximos servicios ordenada y limitada al alcance de cada rol, y aviso de solicitudes sin técnico', function () use ($adm, $elena, $t1, $q, $val, $empT1, $cElena) {
+    $agenda = function (string $html): array { preg_match('#<ul class="agenda">(.*?)</ul>#s', $html, $m); preg_match_all('#href="/solicitudes/(\d+)"#', $m[1] ?? '', $ids); return array_map('intval', $ids[1]); };
+    $esperada = function (string $extra = '', array $p = []) use ($q): array {
+        return array_map('intval', array_column($q("SELECT s.id_solicitud FROM solicitud s JOIN estado_solicitud es ON es.id_estado=s.id_estado WHERE es.nombre IN ('Asignada','En ejecución') AND s.fecha_programada IS NOT NULL $extra ORDER BY s.fecha_programada, s.id_solicitud LIMIT 5", $p), 'id_solicitud'));
+    };
+    $inicio = $adm->get('/')['cuerpo'];
+    $e = $esperada(); Marco::verdad(count($e) > 0, 'los datos de prueba tienen servicios por atender');
+    Marco::igual($e, $agenda($inicio), 'agenda de la administración: los cinco primeros por fecha programada');
+    Marco::contiene($inicio, '<h2>Agenda de servicios</h2>');
+    // gráfico: un arco por cada estado con solicitudes, total al centro y leyenda con el porcentaje
+    $filas = $q('SELECT es.nombre, COUNT(s.id_solicitud) n FROM estado_solicitud es LEFT JOIN solicitud s ON s.id_estado=es.id_estado GROUP BY es.id_estado ORDER BY es.orden');
+    $total = array_sum(array_column($filas, 'n'));
+    Marco::contiene($inicio, '<text class="dn-n" x="21" y="21.6" text-anchor="middle">' . $total . '</text>', 'total al centro del gráfico');
+    Marco::igual(count(array_filter($filas, fn ($f) => (int) $f['n'] > 0)), substr_count($inicio, '<circle class="dn st-'), 'un arco por estado con solicitudes');
+    foreach ($filas as $f) { Marco::contiene($inicio, '<b>' . $f['n'] . '</b><small>' . (int) round($f['n'] / $total * 100) . '%</small>', 'leyenda de ' . $f['nombre']); }
+    // aviso para la administración
+    $reg = (int) $val("SELECT COUNT(*) FROM solicitud s JOIN estado_solicitud es ON es.id_estado=s.id_estado WHERE es.nombre='Registrada'");
+    if ($reg > 0) { Marco::contiene($inicio, 'class="aviso-accion"'); Marco::contiene($inicio, $reg . ($reg === 1 ? ' solicitud espera técnico.' : ' solicitudes esperan técnico.')); }
+    else { Marco::noContiene($inicio, 'aviso-accion'); }
+    // técnico y cliente: solo lo suyo
+    $pt = $t1->get('/')['cuerpo']; Marco::igual($esperada('AND s.id_tecnico = ?', [$empT1]), $agenda($pt), 'agenda del técnico'); Marco::noContiene($pt, 'aviso-accion', 'el técnico no ve el aviso');
+    $pe = $elena->get('/')['cuerpo']; Marco::igual($esperada('AND s.id_cliente = ?', [$cElena]), $agenda($pe), 'agenda del cliente'); Marco::contiene($pe, '<h2>Próximos servicios</h2>'); Marco::noContiene($pe, 'aviso-accion');
+    Marco::verdad(preg_match('/(Buenos días|Buenas tardes|Buenas noches), Elena/', $pe) === 1, 'saludo con el nombre'); Marco::verdad(preg_match('/<span class="fecha-hoy">\w+ \d+ de \w+ de \d{4}<\/span>/u', $pe) === 1, 'fecha de hoy en español');
+    // cada servicio de la agenda indica cuándo es
+    Marco::verdad(preg_match('/class="rel [a-z]*">(Hoy|Mañana|En \d+ días|Atrasado \d+ días?)</', $inicio) === 1, 'etiqueta de días restantes');
+});
+Marco::caso('PF-23', ['RF-036', 'RF-037', 'RNF-05'], 'Detalle de la solicitud: barra de avance según el estado (incluida la cancelación) y botones de llamar, WhatsApp y cómo llegar solo para el personal', function () use ($adm, $t1, $elena, $q, $empT1, $cElena, $uElena, $dia) {
+    $id = solicitar($adm, $cElena, $uElena, [POZO], $dia(3), ['contacto_telefono' => '3005550101']);
+    $paso = fn (string $clase, string $n, string $nombre): string => '<li class="' . $clase . '"' . ($clase === 'actual' ? ' aria-current="step"' : '') . '><span class="n">' . $n . '</span><span class="t">' . $nombre . '</span></li>';
+    $p = $adm->get("/solicitudes/$id")['cuerpo'];
+    Marco::contiene($p, '<ol class="stepper" aria-label="Avance de la solicitud">'); Marco::contiene($p, $paso('actual', '1', 'Registrada')); Marco::contiene($p, '<span class="t">Finalizada</span>');
+    $adm->post("/solicitudes/$id/asignar", ['id_tecnico' => $empT1, 'fecha_programada' => $dia(2)]);
+    foreach ([[$adm, 'administración'], [$t1, 'técnico asignado']] as [$actor, $quien]) {
+        $p = $actor->get("/solicitudes/$id")['cuerpo'];
+        Marco::contiene($p, $paso('hecho', '✓', 'Registrada'), "paso cumplido ($quien)"); Marco::contiene($p, $paso('actual', '2', 'Asignada'), "paso actual ($quien)");
+        foreach (['class="acciones-sitio"', 'href="tel:+573005550101"', 'href="https://wa.me/573005550101?text=', 'target="_blank" rel="noopener">Cómo llegar', 'https://www.google.com/maps/search/?api=1&amp;query='] as $x) { Marco::contiene($p, $x, "botones de contacto ($quien)"); }
+        Marco::contiene($p, 'data-imprimir', "botón imprimir ($quien)");
+    }
+    $pe = $elena->get("/solicitudes/$id")['cuerpo'];
+    Marco::contiene($pe, $paso('actual', '2', 'Asignada'), 'el cliente también ve el avance'); Marco::noContiene($pe, 'acciones-sitio', 'el cliente no ve los botones de contacto del sitio');
+    // cancelada: se marca hasta donde llegó y se añade el paso «Cancelada»
+    $adm->post("/solicitudes/$id/cancelar", ['observacion' => 'Prueba de cancelación']);
+    $p = $adm->get("/solicitudes/$id")['cuerpo'];
+    Marco::contiene($p, '<ol class="stepper cancelado"'); Marco::contiene($p, '<li class="cancel" aria-current="step"><span class="n">✕</span><span class="t">Cancelada</span></li>'); Marco::contiene($p, $paso('hecho', '✓', 'Asignada'), 'hasta donde llegó antes de cancelar');
+    // finalizada: los cuatro pasos cumplidos
+    $fin = (int) $q("SELECT s.id_solicitud FROM solicitud s JOIN estado_solicitud es ON es.id_estado=s.id_estado WHERE es.nombre='Finalizada' ORDER BY s.id_solicitud LIMIT 1")[0]['id_solicitud'];
+    $p = $adm->get("/solicitudes/$fin")['cuerpo'];
+    Marco::igual(4, substr_count($p, '<li class="hecho">'), 'cuatro pasos cumplidos'); Marco::noContiene($p, 'class="actual"'); Marco::contiene($p, $paso('hecho', '✓', 'Finalizada'));
+});
+
 echo "\nPruebas de integración\n";
 Marco::$tipo = 'integración';
 

@@ -3,6 +3,7 @@
   <div><h1><?= e($s['numero']) ?> <span class="badge <?= estado_clase($est) ?>" style="vertical-align:middle"><?= e($est) ?></span></h1>
     <p class="muted">Registrada el <?= e(fecha_es($s['creado_en'], true)) ?> · canal <?= e(canal_texto($s['canal'])) ?></p></div>
   <div class="acc">
+    <button type="button" class="btn sec" data-imprimir>Imprimir</button>
     <?php if ($est === 'Finalizada'): ?><a class="btn" href="/solicitudes/<?= (int) $s['id_solicitud'] ?>/constancia.pdf">Descargar constancia PDF</a><?php endif; ?>
     <?php if ($rol === 'tecnico' && $est === 'Asignada'): ?>
       <form method="post" action="/solicitudes/<?= (int) $s['id_solicitud'] ?>/iniciar" style="display:inline"><?= csrf_field() ?><button class="btn" type="submit">Iniciar servicio</button></form>
@@ -10,6 +11,24 @@
     <?php if ($rol === 'tecnico' && $est === 'En ejecución'): ?><a class="btn" href="/solicitudes/<?= (int) $s['id_solicitud'] ?>/reporte">Diligenciar reporte</a><?php endif; ?>
   </div>
 </div>
+<?php
+$pasosFlujo = ['Registrada', 'Asignada', 'En ejecución', 'Finalizada'];
+$cancelada = $est === 'Cancelada';
+$pos = array_search($est, $pasosFlujo, true);
+if ($cancelada) {
+    // se muestra hasta el último estado alcanzado antes de cancelar
+    $alcanzado = 0;
+    foreach ($historial as $h) { $k = array_search($h['estado_nuevo'], $pasosFlujo, true); if ($k !== false) { $alcanzado = max($alcanzado, $k); } }
+    $pos = $alcanzado;
+}
+?>
+<ol class="stepper<?= $cancelada ? ' cancelado' : '' ?>" aria-label="Avance de la solicitud">
+  <?php foreach ($pasosFlujo as $i => $nombre):
+    $clase = $i < $pos || ($i === $pos && $est === 'Finalizada') ? 'hecho' : ($i === $pos ? ($cancelada ? 'hecho' : 'actual') : ''); ?>
+    <li class="<?= $clase ?>"<?= $clase === 'actual' ? ' aria-current="step"' : '' ?>><span class="n"><?= $clase === 'hecho' ? '✓' : $i + 1 ?></span><span class="t"><?= e($nombre) ?></span></li>
+  <?php endforeach; ?>
+  <?php if ($cancelada): ?><li class="cancel" aria-current="step"><span class="n">✕</span><span class="t">Cancelada</span></li><?php endif; ?>
+</ol>
 <div class="grid g-main">
   <div>
     <div class="card">
@@ -30,8 +49,16 @@
         <dt>Cliente</dt><dd><?= e(nombre_completo(['nombres' => $s['cli_nombres'], 'apellidos' => $s['cli_apellidos']])) ?></dd>
         <dt>Sede</dt><dd><?= e($s['sede']) ?> · <?= e($s['municipio']) ?></dd>
         <dt>Dirección</dt><dd><?= e($s['direccion']) ?><?= $s['referencia'] ? '<br><span class="muted small">' . e($s['referencia']) . '</span>' : '' ?></dd>
-        <dt>Contacto en sitio</dt><dd><?= e($s['contacto_nombre']) ?> · <a href="tel:<?= e($s['contacto_telefono']) ?>"><?= e($s['contacto_telefono']) ?></a></dd>
+        <dt>Contacto en sitio</dt><dd><?= e($s['contacto_nombre']) ?> · <a href="<?= e(tel_url($s['contacto_telefono']) ?: 'tel:' . $s['contacto_telefono']) ?>"><?= e($s['contacto_telefono']) ?></a></dd>
       </dl>
+      <?php if ($rol !== 'cliente'):
+        $wa = whatsapp_url($s['contacto_telefono'], 'Hola ' . $s['contacto_nombre'] . ', le escribimos de ' . \App\Core\Config::get('empresa') . ' sobre su servicio ' . $s['numero'] . '.'); ?>
+      <div class="acciones-sitio">
+        <?php if (tel_url($s['contacto_telefono'])): ?><a class="btn sec sm" href="<?= e(tel_url($s['contacto_telefono'])) ?>">Llamar</a><?php endif; ?>
+        <?php if ($wa): ?><a class="btn sec sm" href="<?= e($wa) ?>" target="_blank" rel="noopener">WhatsApp</a><?php endif; ?>
+        <a class="btn sec sm" href="<?= e(mapa_url($s['direccion'], $s['municipio'])) ?>" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <?php endif; ?>
     </div>
     <?php if ($reporte): ?>
     <div class="card">

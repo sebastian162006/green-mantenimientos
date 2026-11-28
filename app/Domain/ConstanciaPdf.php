@@ -11,7 +11,16 @@ final class ConstanciaPdf
     private const VERDE = [31, 122, 77];
     private const VERDE_CLARO = [232, 245, 236];
     private const GRIS = [95, 105, 100];
+    private const AMBAR = [242, 177, 52];
     private const MX = 42.0;
+
+    /** Logo de la empresa (recortado de la orden de servicio) listo para incrustar en el PDF. */
+    private static function logo(): array
+    {
+        $l = require __DIR__ . '/logo_pdf.php';
+        $l['datos'] = base64_decode($l['datos'], true) ?: '';
+        return $l;
+    }
 
     public static function construir(array $s, array $r, array $historial): string
     {
@@ -23,20 +32,31 @@ final class ConstanciaPdf
         $pdf->conPie(function (Pdf $p, int $n, int $total) use ($codigo, $emitida, $s) {
             $p->linea(self::MX, 800, Pdf::W - self::MX, 800, [190, 200, 195], 0.6);
             $p->texto(self::MX, 812, "Código de verificación: $codigo  ·  Solicitud {$s['numero']}", 8, true, self::GRIS);
-            $p->texto(self::MX, 822, "Documento generado electrónicamente por Green Solicitudes el $emitida. Mensaje de datos (Ley 527 de 1999).", 7, false, self::GRIS);
+            $p->texto(self::MX, 822, "Documento generado electrónicamente por el sistema de " . Config::get('empresa') . " el $emitida. Mensaje de datos (Ley 527 de 1999).", 7, false, self::GRIS);
             $txt = "Página $n de $total";
             $p->texto(Pdf::W - self::MX - $p->ancho($txt, 8), 812, $txt, 8, false, self::GRIS);
         });
 
-        // Encabezado
-        $pdf->rect(0, 0, Pdf::W, 78, self::VERDE);
-        $pdf->texto(self::MX, 32, Config::get('empresa'), 14, true, [255, 255, 255]);
-        $pdf->texto(self::MX, 48, 'NIT ' . Config::get('nit') . '  ·  Copacabana, Antioquia', 9, false, [225, 240, 230]);
-        $pdf->texto(self::MX, 66, 'CONSTANCIA DE SERVICIO', 11, true, [255, 255, 255]);
+        // Encabezado: logo y datos de la empresa, y debajo la franja con el título del documento
+        $logo = self::logo();
+        $lw = 150.0;
+        $pdf->imagen('Im1', $logo, self::MX, 20, $lw, $lw * $logo['alto'] / $logo['ancho']);
+        $datos = [
+            [Config::get('empresa'), true],
+            ['NIT ' . Config::get('nit'), false],
+            [Config::get('direccion') . ' (' . Config::get('ciudad') . ')', false],
+            ['Cel. ' . Config::get('celular') . '  ·  PBX ' . Config::get('pbx'), false],
+        ];
+        foreach ($datos as $i => [$t, $neg]) {
+            $pdf->texto(Pdf::W - self::MX - $pdf->ancho($t, $neg ? 9 : 8.5, $neg), 30 + $i * 11.5, $t, $neg ? 9 : 8.5, $neg, $neg ? [20, 87, 58] : self::GRIS);
+        }
+        $pdf->rect(0, 86, Pdf::W, 28, self::VERDE);
+        $pdf->rect(0, 114, Pdf::W, 3, self::AMBAR);
+        $pdf->texto(self::MX, 104.5, 'CONSTANCIA DE SERVICIO', 12, true, [255, 255, 255]);
         $num = 'N.º ' . $s['numero'];
-        $pdf->texto(Pdf::W - self::MX - $pdf->ancho($num, 16, true), 66, $num, 16, true, [255, 255, 255]);
+        $pdf->texto(Pdf::W - self::MX - $pdf->ancho($num, 15, true), 105, $num, 15, true, [255, 255, 255]);
 
-        $y = 98.0;
+        $y = 136.0;
         $y = self::seccion($pdf, $y, 'Cliente y sede');
         $y = self::pares($pdf, $y, $ancho, [
             ['Cliente', trim($s['cli_nombres'] . ' ' . $s['cli_apellidos'])], ['Documento', $s['cli_documento']],

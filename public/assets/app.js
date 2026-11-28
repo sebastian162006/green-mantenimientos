@@ -19,4 +19,43 @@
       if (!window.confirm(f.getAttribute('data-confirmar'))) e.preventDefault();
     });
   });
+  // Marca que hay JavaScript (activa los controles que solo funcionan con él).
+  document.documentElement.classList.add('js');
+
+  // Mostrar u ocultar la contraseña.
+  document.querySelectorAll('[data-ver-clave]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var campo = document.getElementById(b.getAttribute('data-ver-clave'));
+      if (!campo) return;
+      var oculto = campo.type === 'password';
+      campo.type = oculto ? 'text' : 'password';
+      b.textContent = oculto ? 'Ocultar' : 'Mostrar';
+    });
+  });
+
+  // Evita el doble envío: el botón queda bloqueado mientras responde el servidor.
+  document.querySelectorAll('form').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+      var boton = f.querySelector('button[type="submit"]');
+      if (!boton) return;
+      setTimeout(function () { boton.disabled = true; }, 0);
+      // si el navegador vuelve a esta página (atrás), se libera
+      window.addEventListener('pageshow', function () { boton.disabled = false; });
+    });
+  });
+
+  // Los avisos de éxito se retiran solos a los pocos segundos.
+  document.querySelectorAll('.alert.ok').forEach(function (a) {
+    setTimeout(function () {
+      a.style.transition = 'opacity .5s';
+      a.style.opacity = '0';
+      setTimeout(function () { a.remove(); }, 550);
+    }, 6000);
+  });
+
+  // Botón «Imprimir».
+  document.querySelectorAll('[data-imprimir]').forEach(function (b) {
+    b.addEventListener('click', function () { window.print(); });
+  });
 })();

@@ -62,6 +62,24 @@ final class Solicitud
         return ['filas' => $filas, 'total' => $total, 'paginas' => max(1, (int) ceil($total / self::POR_PAGINA))];
     }
 
+    /**
+     * Servicios por atender (asignados o en ejecución) ordenados por fecha programada,
+     * dentro del alcance del usuario. Incluye los atrasados para que no se pierdan de vista.
+     */
+    public static function proximos(array $usuario, int $limite = 5): array
+    {
+        $where = ["es.nombre IN ('Asignada', 'En ejecución')", 's.fecha_programada IS NOT NULL'];
+        $p = [];
+        self::alcance($usuario, $where, $p);
+        $filas = Database::all(
+            self::SELECT . ' WHERE ' . implode(' AND ', $where) . ' ORDER BY s.fecha_programada ASC, s.id_solicitud ASC LIMIT ' . max(1, $limite),
+            $p
+        );
+        $servicios = self::serviciosDe(array_column($filas, 'id_solicitud'));
+        foreach ($filas as &$f) { $f['servicios'] = $servicios[$f['id_solicitud']] ?? []; }
+        return $filas;
+    }
+
     /** @return array<int, string[]> nombres de servicio por solicitud */
     private static function serviciosDe(array $ids): array
     {

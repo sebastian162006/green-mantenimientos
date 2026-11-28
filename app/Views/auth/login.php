@@ -1,5 +1,5 @@
 <h1>Iniciar sesión</h1>
-<p class="muted">Ingrese con el correo y la contraseña de su cuenta.</p>
+<p class="muted">Bienvenido. Ingrese con el correo y la contraseña de su cuenta.</p>
 <form method="post" action="/login" novalidate>
   <?= csrf_field() ?>
   <div class="field <?= errores() && isset(errores()['correo']) ? 'tiene-error' : '' ?>">
@@ -9,7 +9,7 @@
   </div>
   <div class="field">
     <label for="clave">Contraseña</label>
-    <input type="password" id="clave" name="clave" autocomplete="current-password" required>
+    <div class="clave-wrap"><input type="password" id="clave" name="clave" autocomplete="current-password" required><button type="button" class="ver" data-ver-clave="clave" aria-controls="clave">Mostrar</button></div>
     <?= err('clave') ?>
   </div>
   <button class="btn full" type="submit">Entrar</button>

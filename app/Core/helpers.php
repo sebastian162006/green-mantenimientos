@@ -129,3 +129,80 @@ function canal_texto(string $canal): string
 {
     return ['web' => 'Portal web', 'telefono' => 'Teléfono', 'whatsapp' => 'WhatsApp', 'presencial' => 'Presencial'][$canal] ?? $canal;
 }
+
+/** Ruta de un archivo público con marca de versión para que el navegador no use una copia vieja. */
+function asset(string $ruta): string
+{
+    $archivo = __DIR__ . '/../../public/assets/' . ltrim($ruta, '/');
+    $v = is_file($archivo) ? filemtime($archivo) : 0;
+    return '/assets/' . ltrim($ruta, '/') . ($v ? '?v=' . $v : '');
+}
+
+/** Saludo según la hora del día. */
+function saludo(?int $hora = null): string
+{
+    $hora ??= (int) date('G');
+    return $hora < 12 ? 'Buenos días' : ($hora < 19 ? 'Buenas tardes' : 'Buenas noches');
+}
+
+/** «viernes 27 de noviembre de 2026». */
+function fecha_larga_es(?string $fecha = null): string
+{
+    $t = $fecha ? strtotime($fecha) : time();
+    $dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    $meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    return $dias[(int) date('w', $t)] . ' ' . date('j', $t) . ' de ' . $meses[(int) date('n', $t) - 1] . ' de ' . date('Y', $t);
+}
+
+/** Iniciales (máximo dos) para el círculo del usuario. */
+function iniciales(array $r): string
+{
+    $n = mb_substr(trim((string) ($r['nombres'] ?? '')), 0, 1);
+    $a = mb_substr(trim((string) ($r['apellidos'] ?? '')), 0, 1);
+    $i = mb_strtoupper($n . $a);
+    return $i !== '' ? $i : mb_strtoupper(mb_substr((string) ($r['correo'] ?? '?'), 0, 1));
+}
+
+/** Solo los dígitos de un teléfono. */
+function tel_digitos(?string $tel): string
+{
+    return preg_replace('/\D+/', '', (string) $tel) ?? '';
+}
+
+/** Enlace para llamar; vacío si el teléfono no tiene dígitos suficientes. Los de 10 dígitos reciben el indicativo +57. */
+function tel_url(?string $tel): string
+{
+    $d = tel_digitos($tel);
+    if (strlen($d) < 7) { return ''; }
+    if (strlen($d) === 10) { return 'tel:+57' . $d; }
+    return 'tel:' . (strlen($d) >= 11 ? '+' : '') . $d;
+}
+
+/** Enlace de WhatsApp (números colombianos de 10 dígitos reciben el prefijo 57). */
+function whatsapp_url(?string $tel, string $mensaje = ''): string
+{
+    $d = tel_digitos($tel);
+    if (strlen($d) === 10 && $d[0] === '3') { $d = '57' . $d; }
+    if (strlen($d) < 11) { return ''; }
+    return 'https://wa.me/' . $d . ($mensaje !== '' ? '?text=' . rawurlencode($mensaje) : '');
+}
+
+/** Enlace para abrir la dirección en Google Maps. */
+function mapa_url(string $direccion, string $municipio = ''): string
+{
+    $q = trim($direccion . ($municipio !== '' ? ', ' . $municipio : '') . ', Antioquia, Colombia');
+    return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($q);
+}
+
+/** «Hoy», «Mañana», «En 3 días» o «Atrasado» según la fecha programada. */
+function relativo_dias(?string $fecha, ?string $hoy = null): array
+{
+    if (!$fecha) { return ['', '']; }
+    $d = (int) round((strtotime($fecha) - strtotime($hoy ?? date('Y-m-d'))) / 86400);
+    return match (true) {
+        $d < 0 => ['Atrasado ' . abs($d) . ($d === -1 ? ' día' : ' días'), 'tarde'],
+        $d === 0 => ['Hoy', 'hoy'],
+        $d === 1 => ['Mañana', 'pronto'],
+        default => ['En ' . $d . ' días', ''],
+    };
+}

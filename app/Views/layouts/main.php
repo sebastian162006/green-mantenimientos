@@ -25,13 +25,16 @@ $activo = function (string $href) use ($ruta): bool {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($titulo ?? 'Green Solicitudes') ?> · Green Solicitudes</title>
-<link rel="stylesheet" href="/assets/app.css">
+<title><?= e($titulo ?? 'Inicio') ?> · <?= e(\App\Core\Config::get('app_name')) ?></title>
+<meta name="theme-color" content="#14573a">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="<?= asset('img/apple-touch-icon.png') ?>">
+<link rel="stylesheet" href="<?= asset('app.css') ?>">
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="/"><span class="logo">G</span><span><b>Green Solicitudes</b><span>Mantenimientos &amp; Servicios Ambientales</span></span></a>
+    <a class="brand" href="/" aria-label="Green Mantenimiento, soluciones ambientales. Ir al inicio"><img src="<?= asset('img/logo.png') ?>" alt="Green Mantenimiento · Soluciones Ambientales" width="660" height="234"></a>
     <input type="checkbox" id="menu" class="menu-chk" aria-label="Abrir menú">
     <label for="menu" class="burger" aria-hidden="true">☰ Menú</label>
     <nav class="nav" aria-label="Navegación principal">
@@ -39,9 +42,17 @@ $activo = function (string $href) use ($ruta): bool {
         <a href="<?= e($href) ?>" class="<?= $activo($href) ? 'on' : '' ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><?= $ico[$i] ?></svg><?= e($texto) ?></a>
       <?php endforeach; ?>
     </nav>
+    <?php if ($rol === 'cliente'): ?>
+    <div class="ayuda-lateral">
+      <b>¿Necesita ayuda?</b>
+      <span>Línea de atención</span><b class="tel-ayuda"><?= e(\App\Core\Config::get('pbx')) ?></b>
+      <a class="btn sec sm full" href="<?= e(tel_url(\App\Core\Config::get('pbx'))) ?>">Llamar</a>
+      <a class="btn sec sm full" href="<?= e(whatsapp_url(\App\Core\Config::get('celular'), 'Hola, necesito ayuda con una solicitud de servicio.')) ?>" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <?php endif; ?>
     <div class="yo">
-      <b><?= e(nombre_completo($usuario) ?: $usuario['correo']) ?></b>
-      <small><?= e(rol_texto($rol)) ?> · <?= e($usuario['correo']) ?></small>
+      <div class="yo-fila"><span class="avatar" aria-hidden="true"><?= e(iniciales($usuario)) ?></span><span><b><?= e(nombre_completo($usuario) ?: $usuario['correo']) ?></b><small><?= e(rol_texto($rol)) ?></small></span></div>
+      <small class="correo"><?= e($usuario['correo']) ?></small>
       <form method="post" action="/logout"><?= csrf_field() ?><button class="btn sec sm full" type="submit">Cerrar sesión</button></form>
     </div>
   </aside>
@@ -52,6 +63,6 @@ $activo = function (string $href) use ($ruta): bool {
     <?= $content ?>
   </main>
 </div>
-<script src="/assets/app.js"></script>
+<script src="<?= asset('app.js') ?>"></script>
 </body>
 </html>

@@ -18,6 +18,7 @@ final class HomeController extends Controller
             'titulo' => 'Inicio',
             'conteo' => $conteo,
             'recientes' => $recientes,
+            'proximos' => Solicitud::proximos($u, 5),
             'totalClientes' => $u['rol'] === 'administrador' ? Cliente::total() : null,
         ]);
     }

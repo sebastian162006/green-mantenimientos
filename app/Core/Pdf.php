@@ -16,6 +16,8 @@ final class Pdf
 
     private array $pages = [];
     private string $cur = '';
+    /** @var array<string, array{ancho:int, alto:int, datos:string}> imágenes RGB de 8 bits comprimidas con zlib, por nombre */
+    private array $imagenes = [];
     /** @var callable|null */
     private $pie = null;
 
@@ -153,6 +155,18 @@ final class Pdf
         $this->cur .= sprintf("%s RG %.2F w %.2F %.2F m %.2F %.2F l S\n", self::color($rgb), $grosor, $x1, self::H - $y1, $x2, self::H - $y2);
     }
 
+    /**
+     * Dibuja una imagen RGB (8 bits por canal, datos comprimidos con zlib) en el
+     * rectángulo indicado. Se incrusta una sola vez aunque se dibuje varias veces.
+     *
+     * @param array{ancho:int, alto:int, datos:string} $img
+     */
+    public function imagen(string $nombre, array $img, float $x, float $y, float $w, float $h): void
+    {
+        $this->imagenes[$nombre] ??= $img;
+        $this->cur .= sprintf("q %.2F 0 0 %.2F %.2F %.2F cm /%s Do Q\n", $w, $h, $x, self::H - $y - $h, $nombre);
+    }
+
     public function salida(): string
     {
         $paginas = [...$this->pages, $this->cur];
@@ -160,20 +174,29 @@ final class Pdf
         $objs = [];
         $objs[1] = '<< /Type /Catalog /Pages 2 0 R >>';
         $kids = [];
-        $n = 5;
-        $contenidos = [];
+        // El pie puede dibujar imágenes, así que se compone antes de numerar los objetos.
         foreach ($paginas as $i => $c) {
             if ($this->pie) {
                 $guardado = $this->cur;
                 $this->cur = '';
                 ($this->pie)($this, $i + 1, $total);
-                $c .= $this->cur;
+                $paginas[$i] = $c . $this->cur;
                 $this->cur = $guardado;
             }
+        }
+        $n = 5;
+        $xobj = '';
+        foreach ($this->imagenes as $nombre => $img) {
+            $id = $n++;
+            $xobj .= "/$nombre $id 0 R ";
+            $objs[$id] = ['stream' => $img['datos'], 'dict' => sprintf('/Type /XObject /Subtype /Image /Width %d /Height %d /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /FlateDecode', $img['ancho'], $img['alto'])];
+        }
+        $recursos = '/Font << /F1 3 0 R /F2 4 0 R >>' . ($xobj !== '' ? ' /XObject << ' . $xobj . '>>' : '');
+        foreach ($paginas as $c) {
             $idPag = $n++;
             $idCont = $n++;
             $kids[] = "$idPag 0 R";
-            $objs[$idPag] = sprintf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2F %.2F] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents %d 0 R >>', self::W, self::H, $idCont);
+            $objs[$idPag] = sprintf('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 %.2F %.2F] /Resources << %s >> /Contents %d 0 R >>', self::W, self::H, $recursos, $idCont);
             $objs[$idCont] = ['stream' => $c];
         }
         $objs[2] = '<< /Type /Pages /Kids [' . implode(' ', $kids) . '] /Count ' . $total . ' >>';
@@ -186,7 +209,7 @@ final class Pdf
         foreach ($objs as $id => $o) {
             $offs[$id] = strlen($pdf);
             if (is_array($o)) {
-                $pdf .= "$id 0 obj\n<< /Length " . strlen($o['stream']) . " >>\nstream\n" . $o['stream'] . "endstream\nendobj\n";
+                $pdf .= "$id 0 obj\n<< " . ($o['dict'] ?? '') . ' /Length ' . strlen($o['stream']) . " >>\nstream\n" . $o['stream'] . "\nendstream\nendobj\n";
             } else {
                 $pdf .= "$id 0 obj\n$o\nendobj\n";
             }

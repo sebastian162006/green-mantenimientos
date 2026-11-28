@@ -6,9 +6,14 @@ declare(strict_types=1);
  * de entorno (o del archivo .env) y no se versionan.
  */
 return [
-    'app_name'  => 'Green Solicitudes',
+    'app_name'  => 'Green Mantenimientos',
     'empresa'   => 'Green Mantenimientos & Servicios Ambientales S.A.S.',
-    'nit'       => '901657098-1',
+    'nit'       => '901.657.098-1',
+    // Datos de contacto tomados de la orden de servicio física de la empresa.
+    'direccion' => 'Cra. 71 # 74-65',
+    'ciudad'    => 'Medellín - Antioquia',
+    'celular'   => '317 363 35 52',
+    'pbx'       => '604 444 13 97',
     'timezone'  => 'America/Bogota',
     'debug'     => getenv('APP_DEBUG') === '1',
     'db' => [

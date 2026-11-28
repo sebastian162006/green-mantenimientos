@@ -103,3 +103,41 @@ Marco::caso('PU-12', ['RF-046'], 'El generador de PDF produce un archivo válido
     unlink($f);
     Marco::contiene($txt, 'S-2026-00001'); Marco::contiene($txt, 'Evacuación de pozo séptico'); Marco::contiene($txt, 'Peña');
 });
+Marco::caso('PU-13', ['RNF-05', 'RNF-06'], 'Utilidades de interfaz: enlaces de llamada, WhatsApp y mapa, saludo, fecha larga, iniciales y días restantes', function () {
+    Marco::igual('https://wa.me/573173633552', whatsapp_url('317 363 35 52'), 'celular con espacios');
+    Marco::igual('https://wa.me/573173633552', whatsapp_url('+57 317 363 35 52'), 'ya trae el indicativo');
+    Marco::igual('https://wa.me/573173633552?text=Hola%20mundo', whatsapp_url('3173633552', 'Hola mundo'), 'con mensaje');
+    Marco::igual('', whatsapp_url('4441397'), 'un fijo local no sirve para WhatsApp'); Marco::igual('', whatsapp_url(null), 'sin teléfono');
+    Marco::igual('tel:+576044441397', tel_url('604 444 13 97'), 'PBX de 10 dígitos'); Marco::igual('tel:4441397', tel_url('444 13 97'), 'fijo local');
+    Marco::igual('tel:+573005550101', tel_url('+57 300 555 0101')); Marco::igual('', tel_url('123'), 'muy corto');
+    Marco::igual('https://www.google.com/maps/search/?api=1&query=Calle%201%20%23%202-3%2C%20Medell%C3%ADn%2C%20Antioquia%2C%20Colombia', mapa_url('Calle 1 # 2-3', 'Medellín'));
+    Marco::igual('Buenos días', saludo(0)); Marco::igual('Buenos días', saludo(11)); Marco::igual('Buenas tardes', saludo(12)); Marco::igual('Buenas tardes', saludo(18)); Marco::igual('Buenas noches', saludo(19));
+    Marco::igual('viernes 27 de noviembre de 2026', fecha_larga_es('2026-11-27')); Marco::igual('domingo 1 de enero de 2023', fecha_larga_es('2023-01-01'));
+    Marco::igual('EV', iniciales(['nombres' => 'elena', 'apellidos' => 'Vargas Soto'])); Marco::igual('Á', iniciales(['nombres' => 'Álvaro', 'apellidos' => ''])); Marco::igual('A', iniciales(['nombres' => '', 'apellidos' => '', 'correo' => 'admin@x.co']));
+    Marco::igual(['Hoy', 'hoy'], relativo_dias('2026-11-27', '2026-11-27')); Marco::igual(['Mañana', 'pronto'], relativo_dias('2026-11-28', '2026-11-27'));
+    Marco::igual(['En 4 días', ''], relativo_dias('2026-12-01', '2026-11-27')); Marco::igual(['Atrasado 1 día', 'tarde'], relativo_dias('2026-11-26', '2026-11-27')); Marco::igual(['Atrasado 7 días', 'tarde'], relativo_dias('2026-11-20', '2026-11-27'));
+    Marco::igual(['', ''], relativo_dias(null));
+});
+Marco::caso('PU-14', ['RF-046', 'RNF-05'], 'La constancia en PDF lleva el logo de la empresa incrustado y sus datos (NIT, dirección, teléfonos); la tabla de referencias cruzadas es coherente', function () {
+    $r = ['id_reporte' => 1, 'fecha_ejecucion' => '2026-10-18', 'hora_inicio' => '08:30', 'hora_fin' => '10:15', 'recibido_por' => 'Peña Núñez', 'documento_recibe' => '123456',
+        'conductor' => null, 'placa' => null, 'observaciones' => str_repeat('Observación larga. ', 90), 'codigo_verificacion' => 'ABCDEF123456', 'tec_nombres' => 'Andrés', 'tec_apellidos' => 'Ruiz',
+        'cantidades' => [['servicio' => 'Evacuación de pozo séptico', 'cantidad' => '4.5', 'unidad' => 'm3', 'detalle' => '']], 'disposiciones' => []];
+    $s = ['numero' => 'S-2026-00001', 'cli_nombres' => 'Peña', 'cli_apellidos' => 'Núñez', 'cli_documento' => '123456', 'sede' => 'Casa', 'direccion' => 'Calle 1 # 2-3', 'referencia' => null,
+        'municipio' => 'Medellín', 'contacto_nombre' => 'Peña', 'contacto_telefono' => '3001234567', 'canal' => 'web', 'fecha_preferida' => '2026-10-18', 'fecha_programada' => '2026-10-18',
+        'tec_nombres' => 'Andrés', 'tec_apellidos' => 'Ruiz', 'items' => [['servicio' => 'Evacuación de pozo séptico', 'sistema_tipo' => 'Pozo séptico', 'sistema_cantidad' => 1, 'capacidad_m3' => '4.5']]];
+    $hist = []; for ($i = 0; $i < 70; $i++) { $hist[] = ['fecha' => '2026-10-18 08:00:00', 'estado_nuevo' => 'Registrada', 'observacion' => "Fila $i"]; }
+    $bytes = \App\Domain\ConstanciaPdf::construir($s, $r, $hist);
+    Marco::contiene($bytes, '/Subtype /Image'); Marco::contiene($bytes, '/Filter /FlateDecode');
+    // cada entrada de la tabla xref debe apuntar al inicio de su objeto
+    Marco::verdad(preg_match('/startxref\n(\d+)\n%%EOF/', $bytes, $m) === 1, 'startxref'); $x = (int) $m[1];
+    Marco::igual('xref', substr($bytes, $x, 4), 'startxref apunta a la tabla');
+    preg_match('/xref\n0 (\d+)\n/', $bytes, $m); $n = (int) $m[1]; $base = $x + strlen("xref\n0 $n\n");
+    for ($i = 1; $i < $n; $i++) { $off = (int) substr($bytes, $base + $i * 20, 10); Marco::igual("$i 0 obj", substr($bytes, $off, strlen("$i 0 obj")), "objeto $i en su posición"); }
+    $f = tempnam(sys_get_temp_dir(), 'pdf'); file_put_contents($f, $bytes);
+    $info = (string) shell_exec('pdfinfo ' . escapeshellarg($f) . ' 2>&1'); $img = (string) shell_exec('pdfimages -list ' . escapeshellarg($f) . ' 2>&1'); $txt = (string) shell_exec('pdftotext ' . escapeshellarg($f) . ' - 2>&1');
+    unlink($f);
+    Marco::verdad(preg_match('/Pages:\s+(\d+)/', $info, $pg) === 1 && (int) $pg[1] >= 2, 'el documento largo ocupa varias páginas y se abre sin errores');
+    Marco::verdad(preg_match('/^\s*1\s+0\s+image\s+540\s+191\s+rgb/m', $img) === 1, 'el logo (540×191, RGB) está en la primera página: ' . $img);
+    Marco::verdad(preg_match_all('/^\s*\d+\s+\d+\s+image\s/m', $img) === 1, 'el logo se incrusta una sola vez');
+    foreach (['NIT 901.657.098-1', 'Cra. 71 # 74-65', 'Medellín - Antioquia', '317 363 35 52', '604 444 13 97', 'CONSTANCIA DE SERVICIO', 'Green Mantenimientos & Servicios Ambientales S.A.S.'] as $d) { Marco::contiene($txt, $d, 'encabezado de la constancia'); }
+});

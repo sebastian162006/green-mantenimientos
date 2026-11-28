@@ -1,4 +1,4 @@
-# Green Solicitudes
+# Green Mantenimientos — sistema de solicitudes de servicio
 
 Sistema web para la gestión de pedidos y solicitudes de servicios de **Green Mantenimientos & Servicios Ambientales S.A.S.** (área metropolitana de Medellín). Es el producto del trabajo de grado de Ingeniería de Software de la Corporación Universitaria Remington.
 
@@ -44,6 +44,12 @@ Cuentas de demostración (clave `Demo2026*`): `admin@demo.green.test`, `tecnico1
 | `DB_SQLITE` | `storage/green.sqlite` | archivo de la base SQLite |
 | `APP_DEBUG` | `0` | `1` muestra los errores en pantalla (nunca en producción) |
 
+## Marca y datos de la empresa
+
+El logo es el de la empresa, recortado de su orden de servicio impresa, con fondo transparente. Está en `public/assets/img/` (`logo.png` para las pantallas, `emblema.png`, íconos de la pestaña y del celular) y, ya incrustado, en `app/Domain/logo_pdf.php` para la constancia en PDF. Si la empresa entrega el logo original en alta resolución, basta con reemplazar `logo.png` (se muestra a 220 px de ancho; conviene 660 px o más) y regenerar `logo_pdf.php`.
+
+La razón social, el NIT, la dirección y los teléfonos que salen en pantalla y en la constancia se cambian en `config/config.php` (`empresa`, `nit`, `direccion`, `ciudad`, `celular`, `pbx`).
+
 ## Estructura (patrón MVC)
 
 ```
@@ -61,7 +67,7 @@ docs/              catálogo de requisitos (requisitos.json)
 ## Pruebas
 
 ```bash
-php tests/ejecutar.php               # 48 casos: unitarias, sistema, integración y seguridad
+php tests/ejecutar.php               # 53 casos: unitarias, sistema, integración y seguridad
 php tests/rendimiento.php            # 5.000 solicitudes: tiempos de respuesta y 10 usuarios simultáneos
 php tests/medicion_solicitudes.php   # rechazo de solicitudes incompletas (indicador de la línea base)
 ```
