@@ -72,7 +72,8 @@ $vol = ['clientes' => (int) $pdo->query('SELECT COUNT(*) FROM cliente')->fetchCo
 printf("Volumen de la prueba: %d clientes, %d solicitudes, %d filas de historial, %d finalizadas\n", $vol['clientes'], $vol['solicitudes'], $vol['historial'], $vol['finalizadas']);
 
 // ---- Servidor (4 procesos para la prueba concurrente)
-$cmd = sprintf('PHP_CLI_SERVER_WORKERS=4 %s -d session.save_path=%s -S 127.0.0.1:8091 -t %s %s', escapeshellarg(PHP_BINARY), escapeshellarg("$tmp/sesiones"), escapeshellarg("$raiz/public"), escapeshellarg("$raiz/public/index.php"));
+if (@fsockopen('127.0.0.1', 8091, $en, $es, 0.3)) { fwrite(STDERR, "El puerto 8091 ya está ocupado (¿quedó un servidor de una ejecución anterior?). Ciérrelo y repita.\n"); exit(2); }
+$cmd = sprintf((PHP_OS_FAMILY === 'Windows' ? '' : 'PHP_CLI_SERVER_WORKERS=4 exec ') . '%s -d session.save_path=%s -S 127.0.0.1:8091 -t %s %s', escapeshellarg(PHP_BINARY), escapeshellarg("$tmp/sesiones"), escapeshellarg("$raiz/public"), escapeshellarg("$raiz/public/index.php"));
 $proc = proc_open($cmd, [1 => ['file', "$tmp/servidor.log", 'w'], 2 => ['file', "$tmp/servidor.log", 'a']], $pipes, $raiz, null);
 register_shutdown_function(function () use ($proc) { if (is_resource($proc)) { proc_terminate($proc); proc_close($proc); } });
 for ($i = 0; $i < 50; $i++) { if (@file_get_contents('http://127.0.0.1:8091/salud')) { break; } usleep(100000); }
