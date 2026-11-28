@@ -33,6 +33,8 @@ DB_DRIVER=sqlite php database/semilla.php
 DB_DRIVER=sqlite php -S 127.0.0.1:8080 -t public public/index.php
 ```
 
+En Windows basta con hacer doble clic en `iniciar.bat`: crea la configuración y la base de demostración la primera vez, abre el navegador y deja el servidor corriendo (requiere PHP en el PATH).
+
 Cuentas de demostración (clave `Demo2026*`): `admin@demo.green.test`, `tecnico1@demo.green.test`, `tecnico2@demo.green.test`, `elena.vargas@demo.test` (cliente).
 
 ## Variables de configuración
