@@ -8,6 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="<?= asset('img/apple-touch-icon.png') ?>">
 <link rel="stylesheet" href="<?= asset('app.css') ?>">
+<script src="<?= asset('tema.js') ?>"></script>
 </head>
 <body>
 <div class="auth">
@@ -28,7 +29,7 @@
       </div>
     </div>
   </section>
-  <section class="formu"><div class="caja <?= $ancha ?? '' ?>">
+  <section class="formu"><?= selector_tema() ?><div class="caja <?= $ancha ?? '' ?>">
     <?php foreach ($flash as $f): ?><div class="alert <?= e($f['tipo']) ?>" role="status"><?= e($f['mensaje']) ?></div><?php endforeach; ?>
     <?= $content ?>
     <p class="pie">Prototipo funcional de trabajo de grado · Corporación Universitaria Remington</p>

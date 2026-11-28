@@ -13,7 +13,7 @@
       <h2>Sedes y sistemas</h2>
       <?php if (!$ubicaciones): ?><div class="vacio">Este cliente aún no tiene sedes registradas.</div><?php endif; ?>
       <?php foreach ($ubicaciones as $u): ?>
-        <div style="padding:.7rem 0;border-bottom:1px solid #e8eeea">
+        <div style="padding:.7rem 0;border-bottom:1px solid var(--borde2)">
           <b><?= e($u['alias']) ?></b> <span class="muted">· <?= e($u['municipio']) ?></span><br>
           <?= e($u['direccion']) ?><?= $u['referencia'] ? ' <span class="muted small">(' . e($u['referencia']) . ')</span>' : '' ?><br>
           <span class="small muted">Contacto: <?= e($u['contacto_nombre']) ?> · <?= e($u['contacto_telefono']) ?></span><br>

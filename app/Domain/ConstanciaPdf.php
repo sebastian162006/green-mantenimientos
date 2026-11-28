@@ -11,7 +11,7 @@ final class ConstanciaPdf
     private const VERDE = [26, 127, 69];
     private const VERDE_CLARO = [232, 245, 238];
     private const GRIS = [95, 105, 100];
-    private const NEGRO = [11, 18, 15];
+    private const NEGRO = [34,49,42];
     private const MX = 42.0;
 
     /** Logo de la empresa (recortado de la orden de servicio) listo para incrustar en el PDF. */

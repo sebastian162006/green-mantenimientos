@@ -50,7 +50,7 @@ Cuentas de demostración (clave `Demo2026*`): `admin@demo.green.test`, `tecnico1
 
 El logo es el oficial de la empresa (versión blanca con fondo transparente, 900 px de ancho). Está en `public/assets/img/`: `logo-blanco.png` (barra lateral y acceso, sobre fondo oscuro), `logo-verde.png` (para fondos claros), `emblema-blanco.png` y los íconos de la pestaña y del celular. Para la constancia en PDF va incrustado en `app/Domain/logo_pdf.php` (sobre la franja negra del encabezado). Si cambia el logo, reemplace `logo-blanco.png` y regenere ese archivo.
 
-La paleta es verde y negro: los colores están como variables al inicio de `public/assets/app.css`. La razón social, el NIT, la dirección y los teléfonos que salen en pantalla y en la constancia se cambian en `config/config.php` (`empresa`, `nit`, `direccion`, `ciudad`, `celular`, `pbx`).
+La paleta es verde y negro, con tonos suaves (carbón verdoso y gris verdoso claro; nunca negro ni blanco puros). Hay **modo claro** y **modo oscuro**: el botón «Claro / Oscuro» está en la barra lateral y en la pantalla de acceso, y la elección se recuerda en el navegador (`public/assets/tema.js`). Los colores de cada modo están como variables al inicio de `public/assets/app.css` (`:root` y `:root[data-tema=oscuro]`). La razón social, el NIT, la dirección y los teléfonos que salen en pantalla y en la constancia se cambian en `config/config.php` (`empresa`, `nit`, `direccion`, `ciudad`, `celular`, `pbx`).
 
 ## Servicios que ofrece la empresa
 
@@ -75,7 +75,7 @@ docs/              catálogo de requisitos (requisitos.json)
 ## Pruebas
 
 ```bash
-php tests/ejecutar.php               # 56 casos: unitarias, sistema, integración y seguridad
+php tests/ejecutar.php               # 57 casos: unitarias, sistema, integración y seguridad
 php tests/rendimiento.php            # 5.000 solicitudes: tiempos de respuesta y 10 usuarios simultáneos
 php tests/medicion_solicitudes.php   # rechazo de solicitudes incompletas (indicador de la línea base)
 ```

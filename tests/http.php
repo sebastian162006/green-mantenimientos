@@ -529,6 +529,30 @@ Marco::caso('PF-25', ['RF-017', 'RF-018', 'RF-019', 'RNF-05'], 'Capacidad de los
     $limpiar();
 });
 
+Marco::caso('PF-26', ['RNF-05', 'RNF-06'], 'Apariencia: modo claro y modo oscuro con selector en el acceso y en el panel; los colores son suaves (ni negro ni blanco puros) en los dos modos', function () use ($BASE, $adm, $elena, $t1) {
+    $est = new Navegador($BASE);
+    $login = $est->get('/login')['cuerpo'];
+    Marco::contiene($login, '/assets/tema.js?v=', 'el acceso carga el script del tema'); Marco::contiene($login, 'data-set-tema="claro"', 'botón de modo claro'); Marco::contiene($login, 'data-set-tema="oscuro"', 'botón de modo oscuro');
+    foreach ([[$adm, 'administración'], [$elena, 'cliente'], [$t1, 'técnico']] as [$actor, $quien]) {
+        $p = $actor->get('/')['cuerpo'];
+        Marco::contiene($p, '/assets/tema.js?v=', "script del tema ($quien)"); Marco::contiene($p, 'class="tema-sel"', "selector de apariencia ($quien)");
+        Marco::contiene($p, 'data-set-tema="oscuro"', "botón de modo oscuro ($quien)");
+    }
+    $js = $est->get('/assets/tema.js'); Marco::igual(200, $js['codigo']); Marco::contiene($js['cuerpo'], "setAttribute('data-tema'", 'el script aplica el tema'); Marco::contiene($js['cuerpo'], 'localStorage', 'recuerda la elección');
+    $css = $est->get('/assets/app.css')['cuerpo'];
+    Marco::contiene($css, ':root[data-tema=oscuro]', 'el CSS define el modo oscuro'); Marco::contiene($css, 'color-scheme:dark', 'los controles nativos también se oscurecen');
+    // los colores de fondo, tarjetas, campos y barra lateral no son negro ni blanco puros en ningún modo
+    preg_match('/:root\{(.*?)\n\}/s', $css, $claro); preg_match('/:root\[data-tema=oscuro\]\{(.*?)\n\}/s', $css, $oscuro);
+    Marco::verdad(!empty($claro[1]) && !empty($oscuro[1]), 'se encontraron los dos bloques de colores');
+    foreach (['claro' => $claro[1], 'oscuro' => $oscuro[1]] as $modo => $bloque) {
+        foreach (['--fondo', '--superficie', '--campo', '--lado'] as $v) {
+            Marco::verdad(preg_match('/' . preg_quote($v, '/') . ':#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i', $bloque, $m) === 1, "$v definido en modo $modo");
+            foreach ([1, 2, 3] as $i) { $c = hexdec($m[$i]); Marco::verdad($c >= 0x12 && $c <= 0xfc, "$v en modo $modo no es negro ni blanco puro (#{$m[1]}{$m[2]}{$m[3]})"); }
+        }
+    }
+    Marco::noContiene($css, 'background:#fff', 'ningún fondo fijo en blanco que ignore el modo oscuro');
+});
+
 echo "\nPruebas de integración\n";
 Marco::$tipo = 'integración';
 

@@ -30,6 +30,7 @@ $activo = function (string $href) use ($ruta): bool {
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="<?= asset('img/apple-touch-icon.png') ?>">
 <link rel="stylesheet" href="<?= asset('app.css') ?>">
+<script src="<?= asset('tema.js') ?>"></script>
 </head>
 <body>
 <div class="app">
@@ -53,6 +54,7 @@ $activo = function (string $href) use ($ruta): bool {
     <div class="yo">
       <div class="yo-fila"><span class="avatar" aria-hidden="true"><?= e(iniciales($usuario)) ?></span><span><b><?= e(nombre_completo($usuario) ?: $usuario['correo']) ?></b><small><?= e(rol_texto($rol)) ?></small></span></div>
       <small class="correo"><?= e($usuario['correo']) ?></small>
+      <?= selector_tema() ?>
       <form method="post" action="/logout"><?= csrf_field() ?><button class="btn sec sm full" type="submit">Cerrar sesión</button></form>
     </div>
   </aside>
