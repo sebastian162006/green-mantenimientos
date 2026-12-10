@@ -12,7 +12,7 @@ El núcleo de esta entrega atiende las problemáticas P1, P2, P3 y P6 del diagn�
 | MySQL | 8.0.16 o superior | necesario para que se apliquen las restricciones `CHECK` |
 | Servidor web | Apache 2.4 con `mod_rewrite` o Nginx | el directorio público es `public/` |
 
-> **Estado de la verificación del gestor.** Las pruebas automáticas de este repositorio se ejecutaron sobre SQLite 3 (el entorno de desarrollo no disponía de un servidor MySQL). El script `database/schema_mysql.sql` se genera del mismo esquema y se revisó su sintaxis, pero **debe validarse en un MySQL 8 real antes de la puesta en producción**: `php tests/ejecutar.php` con `DB_DRIVER=mysql` es la forma de hacerlo.
+> **Estado de la verificación del gestor.** Las pruebas automáticas de este repositorio se ejecutan sobre SQLite 3: los ejecutores tests/ejecutar.php, tests/rendimiento.php y tests/medicion_solicitudes.php fijan DB_DRIVER=sqlite. La instalación (database/instalar.php, 19 tablas y 8 índices) y el recorrido manual del flujo principal se validaron el 10 de diciembre de 2026 en MySQL Community Server 8.0.46. Repetir las pruebas automáticas y las de rendimiento en MySQL 8 exige adaptar esos ejecutores y queda pendiente antes de la puesta en producción.
 
 ## Instalación
 
